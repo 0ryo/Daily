@@ -50,7 +50,7 @@ allowed-tools: Read Write Edit Bash(python3 .claude/scripts/teacher_context.py *
 
 ### 弱点ドリルモード（1日限定）
 - 前回の daily-review が `progress/log.md` に書いた「次回: 弱点ドリル（弱点・観点）」の弱点1つだけに絞った、独立した小さな課題にする。WearLog には触れない。
-- 形式は Playground か小さな Xcode プロジェクト。作業場所は `MMDD/`、ブランチは main から切った `drill/MMDD`。想定時間は30分〜2時間（土日も2時間まで）。パート2は作らなくてよい。
+- 形式は Playground か小さな Xcode プロジェクト。作業場所は `MMDD/`、ブランチは main から切る（名前は学習者に任せ、採点しない。2026-11-27 に学習者と決めた）。想定時間は30分〜2時間（土日も2時間まで）。パート2は作らなくてよい。
 - 題材は WearLog と別のものにし、弱点の根本（言語仕様・参照の持ち方・コレクション操作・Auto Layout など）を、短い要件と「確かめること」で確かめる。説明問題を1問入れてよい。
 - 課題文には「弱点」と書かない。タイトルと引用は、扱う仕組みの名前で書く（例：「クロージャが `self` を保持する仕組みを確かめる」）。
 - 管理用の行に `- モード: 弱点ドリル（progress/weakness.md のどの弱点か）` を書く。ドリルが終わると、翌日は自動で通常モードに戻る（daily-review が「次回: アプリ開発続行」と書く）。
@@ -131,7 +131,7 @@ allowed-tools: Read Write Edit Bash(python3 .claude/scripts/teacher_context.py *
 
 ## 守ること
 - （コード全体の制約を1行ずつ。例：`!` `try!` `as!` `try?` を使わない）
-- main から `feature/機能名` を切って PR を作り、100点になったら main へマージする（弱点ドリルは `drill/MMDD`）
+- main から `feature/機能名` を切って PR を作り、100点になったら main へマージする（弱点ドリルはブランチ名を指定しない）
 
 ## パート1：（このパートで作るもの）（1.5時間）
 
