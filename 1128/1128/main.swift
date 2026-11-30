@@ -66,7 +66,7 @@ final class Alarm {
 }
 
 let alarm = Alarm()
-print(alarm.onRing) // 予想: 何も出力されない 結果: nil
+print(alarm.ring()) // 予想: 何も出力されない 結果: ()
 
 alarm.onRing = { text in
     print("⏰\(text)")
@@ -104,6 +104,8 @@ func makeMultiplier(by factor: Int) -> (Int) -> Int {
     return multiplier
 }
 
+let multiplier = makeMultiplier(by: 3)
+print(multiplier(5))
 // MARK: - Part2-4
 final class Player {
     let name: String
