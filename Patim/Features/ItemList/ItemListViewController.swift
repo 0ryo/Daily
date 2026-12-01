@@ -27,6 +27,7 @@ final class ItemListViewController: UIViewController {
        
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: cellIdentifier)
         tableView.dataSource = self
+        tableView.delegate = self
     }
     @objc private func didTapRegister() {
         let itemRegisterViewController = ItemRegisterViewController()
@@ -35,7 +36,7 @@ final class ItemListViewController: UIViewController {
     }
 }
 
-extension ItemListViewController: UITableViewDataSource {
+extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return items.count
     }
@@ -51,6 +52,12 @@ extension ItemListViewController: UITableViewDataSource {
         config.secondaryText = (item.category.displayName) + (washNote)
         cell.contentConfiguration = config
         return cell
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let itemDetailViewController = ItemDetailViewController(item: items[indexPath.row])
+        navigationController?.pushViewController(itemDetailViewController, animated: true)
+        tableView.deselectRow(at: indexPath, animated: true)
     }
 }
 
