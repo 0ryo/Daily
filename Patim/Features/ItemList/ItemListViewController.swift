@@ -60,7 +60,7 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
         navigationController?.pushViewController(itemDetailViewController, animated: true)
         itemDetailViewController.onChange = { [weak self] item in
             self?.items[selectedRow] = item
-            tableView.reloadData()
+            tableView.reloadRows(at: [indexPath], with: .automatic)
         }
         tableView.deselectRow(at: indexPath, animated: true)
     }
