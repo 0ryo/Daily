@@ -8,17 +8,35 @@
 import UIKit
 
 class ItemDetailViewController: UIViewController {
-    private let item: ClothingItem
+    private var item: ClothingItem
+    var onChange: ((ClothingItem) -> Void)?
     
     @IBOutlet private weak var nameLabel: UILabel!
     @IBOutlet private weak var brandLabel: UILabel!
     @IBOutlet private weak var categoryLabel: UILabel!
     @IBOutlet private weak var isReusableLabel: UILabel!
+    @IBAction private func editButtonDidTap(_ sender: UIButton) {
+        let itemEditViewController = ItemEditViewController(name: item.name, brand: item.brand, category: item.category, isReuse: item.isReusableBeforeWash)
+        // 編集結果を受け取る
+        itemEditViewController.onEdited = { [weak self] editedItem in
+            self?.item = editedItem
+            self?.updateLabels()
+            self?.onChange?(editedItem)
+        }
+        if let sheet = itemEditViewController.sheetPresentationController {
+            sheet.detents = [.medium()]
+        }
+        present(itemEditViewController, animated: true)
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        nameLabel.text = item.name
         nameLabel.lineBreakMode = .byWordWrapping
+        updateLabels()
+    }
+    
+    private func updateLabels() {
+        nameLabel.text = item.name
         brandLabel.text = item.brand
         categoryLabel.text = item.category.displayName
         isReusableLabel.text = item.isReusableBeforeWash ? "洗わない" : "洗う"

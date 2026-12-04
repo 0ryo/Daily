@@ -55,8 +55,13 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let itemDetailViewController = ItemDetailViewController(item: items[indexPath.row])
+        let selectedRow = indexPath.row
+        let itemDetailViewController = ItemDetailViewController(item: items[selectedRow])
         navigationController?.pushViewController(itemDetailViewController, animated: true)
+        itemDetailViewController.onChange = { [weak self] item in
+            self?.items[selectedRow] = item
+            tableView.reloadData()
+        }
         tableView.deselectRow(at: indexPath, animated: true)
     }
 }
