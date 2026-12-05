@@ -9,10 +9,10 @@ import UIKit
 
 class ItemEditViewController: UIViewController {
     
-    let name: String
-    let brand: String
-    var category: ClothingCategory
-    let isReuse: Bool
+    let initialName: String
+    let initialBrand: String
+    var selectedCategory: ClothingCategory
+    let selectedIsReuse: Bool
     
     var onEdited: ((ClothingItem) -> Void)?
     
@@ -22,9 +22,7 @@ class ItemEditViewController: UIViewController {
     @IBOutlet private weak var washSwitch: UISwitch!
     @IBOutlet private weak var registerErrorLabel: UILabel!
     @IBAction private func editButtonDidTap(_ sender: UIButton) {
-        let trimmedName = (nameField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        let trimmedBrand = (brandField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let editedItem = ClothingItem.init(name: trimmedName, brand: trimmedBrand, category: category, isReusableBeforeWash: washSwitch.isOn) else {
+        guard let editedItem = ClothingItem.init(name: nameField.text ?? "", brand: brandField.text ?? "", category: selectedCategory, isReusableBeforeWash: washSwitch.isOn) else {
             registerErrorLabel.text = "名前とブランド名を入力してください"
             return
         }
@@ -35,8 +33,8 @@ class ItemEditViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         let categories = ClothingCategory.allCases.map { category in
-            UIAction(title: category.displayName, state: self.category == category ? .on : .off) { [weak self] _ in
-                self?.category = category
+            UIAction(title: category.displayName, state: self.selectedCategory == category ? .on : .off) { [weak self] _ in
+                self?.selectedCategory = category
             }
         }
         
@@ -44,16 +42,16 @@ class ItemEditViewController: UIViewController {
         categoryButton.showsMenuAsPrimaryAction = true
         categoryButton.changesSelectionAsPrimaryAction = true
         
-        nameField.text = name
-        brandField.text = brand
-        washSwitch.isOn = isReuse
+        nameField.text = initialName
+        brandField.text = initialBrand
+        washSwitch.isOn = selectedIsReuse
     }
     
     init(name: String, brand: String, category: ClothingCategory, isReuse: Bool) {
-        self.name = name
-        self.brand = brand
-        self.category = category
-        self.isReuse = isReuse
+        self.initialName = name
+        self.initialBrand = brand
+        self.selectedCategory = category
+        self.selectedIsReuse = isReuse
         
         super.init(nibName: nil, bundle: nil)
     }

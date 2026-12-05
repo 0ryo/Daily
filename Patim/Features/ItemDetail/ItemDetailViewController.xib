@@ -110,7 +110,7 @@
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="ovk-Ng-Zg4" secondAttribute="trailing" constant="26" id="gGm-cB-Xa8"/>
                 <constraint firstItem="k0h-mU-82e" firstAttribute="top" secondItem="oe9-Du-CVL" secondAttribute="bottom" constant="33" id="hK4-kv-zFi"/>
                 <constraint firstItem="M38-PR-zeY" firstAttribute="top" secondItem="mky-kr-oW4" secondAttribute="bottom" constant="33" id="jbu-W3-el3"/>
-                <constraint firstItem="ovk-Ng-Zg4" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="106" id="oL7-cq-gyF"/>
+                <constraint firstItem="ovk-Ng-Zg4" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="-12" id="oL7-cq-gyF"/>
                 <constraint firstItem="Wlj-Sg-Ava" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="20" id="tPk-sc-H15"/>
             </constraints>
             <point key="canvasLocation" x="139.69465648854961" y="153.52112676056339"/>
