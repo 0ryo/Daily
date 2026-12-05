@@ -24,7 +24,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="sOv-rE-KgB">
-                    <rect key="frame" x="127" y="161" width="244" height="34"/>
+                    <rect key="frame" x="127" y="196" width="244" height="34"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="244" id="3fv-aQ-6nR"/>
                         <constraint firstAttribute="height" constant="34" id="HPL-4s-xVW"/>
@@ -33,13 +33,13 @@
                     <textInputTraits key="textInputTraits"/>
                 </textField>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ブランド" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BVQ-m1-P4v">
-                    <rect key="frame" x="22" y="227" width="64" height="21"/>
+                    <rect key="frame" x="22" y="262" width="64" height="21"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Ehj-UX-fKL">
-                    <rect key="frame" x="127" y="220" width="244" height="34"/>
+                    <rect key="frame" x="127" y="255" width="244" height="34"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="34" id="AEA-M7-1Hf"/>
                         <constraint firstAttribute="width" constant="244" id="Rtp-kF-IPw"/>
@@ -48,43 +48,51 @@
                     <textInputTraits key="textInputTraits" returnKeyType="done"/>
                 </textField>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="カテゴリー" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mrI-jS-Ib9">
-                    <rect key="frame" x="22" y="286" width="80" height="21"/>
+                    <rect key="frame" x="22" y="321" width="80" height="21"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Ik9-hk-dbg">
-                    <rect key="frame" x="294" y="341" width="63" height="28"/>
+                    <rect key="frame" x="294" y="376" width="63" height="28"/>
                 </switch>
                 <button opaque="NO" contentMode="scaleToFill" showsMenuAsPrimaryAction="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YSG-LT-UO6">
-                    <rect key="frame" x="283.33333333333331" y="282" width="87.666666666666686" height="34.333333333333314"/>
+                    <rect key="frame" x="283.33333333333331" y="317" width="87.666666666666686" height="34.333333333333314"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="トップス"/>
                 </button>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="毎回洗わない" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="z52-DJ-8jn">
-                    <rect key="frame" x="22" y="345" width="96" height="21"/>
+                    <rect key="frame" x="22" y="380" width="96" height="21"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="名前" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="i9H-2I-Wfz">
-                    <rect key="frame" x="22" y="168" width="32" height="21"/>
+                    <rect key="frame" x="22" y="203" width="32" height="21"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1aI-hE-ebv">
-                    <rect key="frame" x="196.66666666666666" y="451.66666666666669" width="0.0" height="0.0"/>
+                    <rect key="frame" x="196.66666666666666" y="486.66666666666669" width="0.0" height="0.0"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ffs-Pf-yRC">
-                    <rect key="frame" x="168.66666666666666" y="408.66666666666669" width="56" height="35"/>
+                    <rect key="frame" x="168.66666666666666" y="443.66666666666669" width="56" height="35"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="filled" title="登録"/>
                     <connections>
                         <action selector="editButtonDidTap:" destination="-1" eventType="touchUpInside" id="p5o-b0-o7Z"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="X0X-h7-grQ">
+                    <rect key="frame" x="2" y="130" width="104" height="35"/>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" title="キャンセル"/>
+                    <connections>
+                        <action selector="cancelButtonDidTap:" destination="-1" eventType="touchUpInside" id="Zt1-fL-OnF"/>
                     </connections>
                 </button>
             </subviews>
@@ -93,20 +101,22 @@
             <constraints>
                 <constraint firstItem="mrI-jS-Ib9" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="22" id="1iB-fW-nV5"/>
                 <constraint firstItem="z52-DJ-8jn" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="22" id="5OX-4A-OTd"/>
+                <constraint firstItem="X0X-h7-grQ" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="2" id="6qe-2Q-KVs"/>
                 <constraint firstItem="1aI-hE-ebv" firstAttribute="top" secondItem="ffs-Pf-yRC" secondAttribute="bottom" constant="8" id="K9X-tr-YyO"/>
                 <constraint firstItem="ffs-Pf-yRC" firstAttribute="top" secondItem="z52-DJ-8jn" secondAttribute="bottom" constant="42.666666666666686" id="LfL-JK-Xxe"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Ehj-UX-fKL" secondAttribute="trailing" constant="22" id="Oeq-P4-HZX"/>
-                <constraint firstItem="i9H-2I-Wfz" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="50" id="Sav-vA-3Yc"/>
+                <constraint firstItem="i9H-2I-Wfz" firstAttribute="top" secondItem="X0X-h7-grQ" secondAttribute="bottom" constant="38" id="Sav-vA-3Yc"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Ik9-hk-dbg" secondAttribute="trailing" constant="38" id="Ud4-od-f8O"/>
                 <constraint firstItem="mrI-jS-Ib9" firstAttribute="top" secondItem="BVQ-m1-P4v" secondAttribute="bottom" constant="38" id="WKk-nb-Em8"/>
                 <constraint firstItem="BVQ-m1-P4v" firstAttribute="top" secondItem="i9H-2I-Wfz" secondAttribute="bottom" constant="38" id="aGH-Gc-yVz"/>
                 <constraint firstItem="z52-DJ-8jn" firstAttribute="top" secondItem="mrI-jS-Ib9" secondAttribute="bottom" constant="38" id="b25-mq-Ynr"/>
                 <constraint firstItem="1aI-hE-ebv" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="dd8-PO-ePE"/>
                 <constraint firstItem="BVQ-m1-P4v" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="22" id="gBY-LI-MP4"/>
-                <constraint firstItem="sOv-rE-KgB" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="43" id="gtx-Wl-uPV"/>
+                <constraint firstItem="sOv-rE-KgB" firstAttribute="top" secondItem="X0X-h7-grQ" secondAttribute="bottom" constant="31" id="gtx-Wl-uPV"/>
                 <constraint firstItem="ffs-Pf-yRC" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="nPc-PT-1vj"/>
                 <constraint firstItem="YSG-LT-UO6" firstAttribute="top" secondItem="Ehj-UX-fKL" secondAttribute="bottom" constant="28" id="qUI-Qu-X9A"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="YSG-LT-UO6" secondAttribute="trailing" constant="22" id="qeJ-1p-RvF"/>
+                <constraint firstItem="X0X-h7-grQ" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="12" id="rQg-HC-aK0"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="sOv-rE-KgB" secondAttribute="trailing" constant="22" id="ral-rn-jkq"/>
                 <constraint firstItem="Ehj-UX-fKL" firstAttribute="top" secondItem="sOv-rE-KgB" secondAttribute="bottom" constant="25" id="rd6-xy-HlZ"/>
                 <constraint firstItem="Ik9-hk-dbg" firstAttribute="top" secondItem="YSG-LT-UO6" secondAttribute="bottom" constant="24.670000000000002" id="xxM-kM-jQn"/>

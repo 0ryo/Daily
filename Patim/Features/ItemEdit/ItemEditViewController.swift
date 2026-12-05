@@ -29,6 +29,9 @@ class ItemEditViewController: UIViewController {
         onEdited?(editedItem)
         self.dismiss(animated: true)
     }
+    @IBAction private func cancelButtonDidTap(_ sender: UIButton) {
+        self.dismiss(animated: true)
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
