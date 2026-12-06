@@ -13,7 +13,7 @@ struct ClothingItem {
     let category: ClothingCategory
     let isReusableBeforeWash: Bool
     
-    func divide(items: [ClothingItem]) -> (tops: [ClothingItem], pants: [ClothingItem], outer: [ClothingItem], other: [ClothingItem]) {
+    static func divide(items: [ClothingItem]) -> (tops: [ClothingItem], pants: [ClothingItem], outer: [ClothingItem], other: [ClothingItem]) {
         let tops: [ClothingItem] = items.filter { $0.category == .tops }
         let pants: [ClothingItem] = items.filter { $0.category == .pants }
         let outer: [ClothingItem] = items.filter { $0.category == .outer }
