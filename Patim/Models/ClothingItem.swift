@@ -13,6 +13,14 @@ struct ClothingItem {
     let category: ClothingCategory
     let isReusableBeforeWash: Bool
     
+    func divide(items: [ClothingItem]) -> (tops: [ClothingItem], pants: [ClothingItem], outer: [ClothingItem], other: [ClothingItem]) {
+        let tops: [ClothingItem] = items.filter { $0.category == .tops }
+        let pants: [ClothingItem] = items.filter { $0.category == .pants }
+        let outer: [ClothingItem] = items.filter { $0.category == .outer }
+        let other: [ClothingItem] = items.filter { $0.category == .other }
+        return (tops, pants, outer, other)
+    }
+    
     init?(name: String, brand: String, category: ClothingCategory, isReusableBeforeWash: Bool) {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedBrand = brand.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -70,6 +70,14 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
         let indexPaths = [indexPath]
         tableView.deleteRows(at: indexPaths, with: .automatic)
     }
+    
+    func numberOfSections(in tableView: UITableView) -> Int {
+        return ClothingCategory.allCases.count
+    }
+    
+    func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        return ClothingCategory.allCases[section].displayName
+    }
 }
 
 extension ItemListViewController: ItemRegisterViewControllerDelegate {
