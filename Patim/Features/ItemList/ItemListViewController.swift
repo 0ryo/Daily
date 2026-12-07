@@ -38,11 +38,15 @@ final class ItemListViewController: UIViewController {
 
 extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return items.count
+        let dividedItems = ClothingItem.divide(items: items)
+        return dividedItems[ClothingCategory.allCases[section]]?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let item = items[indexPath.row]
+        let dividedItems = ClothingItem.divide(items: items)
+        let categorizedItem: [ClothingItem] = dividedItems[ClothingCategory.allCases[indexPath.section]] ?? []
+        let item = categorizedItem[indexPath.row]
+        
         let cell = tableView.dequeueReusableCell(withIdentifier: cellIdentifier, for: indexPath)
         var config = cell.defaultContentConfiguration()
         cell.textLabel?.numberOfLines=0
