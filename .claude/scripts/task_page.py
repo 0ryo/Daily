@@ -12,6 +12,7 @@ tasks/YYYY-MM-DD.md を読み、.claude/templates/task-page.html に埋め込ん
 
 課題の期間: 始まりはファイル名の日付。終わりは管理用の「状態」の行にある日付のうち一番遅いもの。
 「状態」が実施中なら今日まで。日付がなければ1日だけ。
+「## 1周目のコード」の節は課題文から外し、課題ページがスタートから10分だけ見せる。
 """
 import argparse, datetime, json, os, re, sys, tempfile
 from pathlib import Path
@@ -22,6 +23,7 @@ DEFAULT_OUT = Path(tempfile.gettempdir()) / "swift-daily" / "tasks.html"
 NAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:-[\w-]+)?\.md$")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 PORT = 8765
+WALK_RE = re.compile(r"^## 1周目のコード[^\n]*\n(.*?)(?=^## |\Z)", flags=re.M | re.S)
 
 
 def field(admin, name):
@@ -40,6 +42,12 @@ def load(path, today):
         return None
     admin, body = text[:title_m.start()], text[title_m.start():]
     title = title_m.group(0)[2:].strip()
+    # 「## 1周目のコード」は課題文から外し、課題ページがスタートを押した10分間だけ見せる
+    walk_m = WALK_RE.search(body)
+    walkthrough = ""
+    if walk_m:
+        walkthrough = walk_m.group(1).strip()
+        body = body[:walk_m.start()] + body[walk_m.end():]
     status = field(admin, "状態")
     if "実施中" in status:
         kind, end = "doing", max(start, today)
@@ -56,6 +64,7 @@ def load(path, today):
         "statusKind": kind,
         "area": field(admin, "区分"),
         "body": body,
+        "walkthrough": walkthrough,
     }
 
 
