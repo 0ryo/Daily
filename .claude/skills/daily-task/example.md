@@ -84,8 +84,6 @@ func bookDetailViewController(_ controller: BookDetailViewController, didSave is
 ### 説明問題
 2つのクラスのインスタンスがお互いを強く参照し合うと、ほかから参照されなくなっても、2つともメモリから解放されないのはなぜか？
 
-検索キーワード：`swift strong reference cycle delegate weak`
-
 ## 参考
 - [Protocols](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/)：「Delegation」と「Class-Only Protocols」の節
 - [Automatic Reference Counting](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/)：`weak` を付ける理由
@@ -93,3 +91,87 @@ func bookDetailViewController(_ controller: BookDetailViewController, didSave is
 - [init(nibName:bundle:)](https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:))：XIB の画面をコードで作る
 - [pushViewController(_:animated:)](https://developer.apple.com/documentation/uikit/uinavigationcontroller/pushviewcontroller(_:animated:))：次の画面を出す
 - [popViewController(animated:)](https://developer.apple.com/documentation/uikit/uinavigationcontroller/popviewcontroller(animated:))：前の画面に戻る
+
+## 1周目のコード
+
+### 構造体 `Book`
+読みたい本1冊の値を持ちます。
+
+```swift
+struct Book {
+    let title: String
+    var isFinished: Bool
+}
+```
+
+### プロトコル `BookDetailViewControllerDelegate`
+詳細画面が、決めた値を知らせる相手の決まりです。
+
+```swift
+// weak で持てるのはクラスだけなので、AnyObject に準拠させる
+protocol BookDetailViewControllerDelegate: AnyObject {
+    func bookDetailViewController(_ controller: BookDetailViewController, didSave isFinished: Bool)
+}
+```
+
+### 画面 `BookDetailViewController`
+スイッチの値を `delegate` に知らせて、前の画面に戻ります。
+
+- XIB に「読み終えた」のラベル、UISwitch、「保存」ボタンを置く
+- UISwitch を `finishedSwitch` に、「保存」ボタンを `didTapSave(_:)` に接続する
+
+```swift
+final class BookDetailViewController: UIViewController {
+    // 強く持つと BookViewController とお互いを離さなくなるので weak にする
+    weak var delegate: BookDetailViewControllerDelegate?
+    var isFinished = false
+
+    @IBOutlet private weak var finishedSwitch: UISwitch!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        finishedSwitch.isOn = isFinished
+    }
+
+    @IBAction private func didTapSave(_ sender: UIButton) {
+        delegate?.bookDetailViewController(self, didSave: finishedSwitch.isOn)
+        navigationController?.popViewController(animated: true)
+    }
+}
+```
+
+### 画面 `BookViewController`
+`book` の状態をラベルに出し、詳細画面からの知らせで `book` を書き換えます。
+
+```swift
+final class BookViewController: UIViewController {
+    private var book = Book(title: "坊っちゃん", isFinished: false)
+
+    @IBOutlet private weak var statusLabel: UILabel!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = "本棚"
+        updateLabel()
+    }
+
+    private func updateLabel() {
+        let status = book.isFinished ? "読み終えた" : "まだ読んでいない"
+        statusLabel.text = "\(book.title)：\(status)"
+    }
+
+    @IBAction private func didTapDetail(_ sender: UIButton) {
+        let detail = BookDetailViewController(nibName: "BookDetailViewController", bundle: nil)
+        detail.delegate = self
+        detail.isFinished = book.isFinished
+        navigationController?.pushViewController(detail, animated: true)
+    }
+}
+
+extension BookViewController: BookDetailViewControllerDelegate {
+    func bookDetailViewController(_ controller: BookDetailViewController, didSave isFinished: Bool) {
+        book.isFinished = isFinished
+        updateLabel()
+    }
+}
+```

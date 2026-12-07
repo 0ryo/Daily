@@ -229,8 +229,9 @@ def check_task_file(text):
     """課題ファイルの検査。口調（絵文字・感嘆符）は課題文には求めないので外す。管理用の行は見ない。"""
     m = re.search(r"^# ", text, flags=re.M)
     body = text[m.start():] if m else text
-    # 課題を出したあとに足す記録の節（途中で伝えた確認・未達成の条件など）は、課題文ではないので見ない
-    body = re.sub(r"(?ms)^## (?:途中で|未達成|前回から).*?(?=^## |\Z)", "", body)
+    # 課題を出したあとに足す記録の節（途中で伝えた確認・未達成の条件・学ぶ前に書き出したことなど）と、
+    # 課題ページが10分だけ見せる「1周目のコード」は、課題文ではないので見ない
+    body = re.sub(r"(?ms)^## (?:途中で|未達成|前回から|学ぶ前|1周目のコード).*?(?=^## |\Z)", "", body)
     prose = strip_code(body)
     return check_number_refs(prose) + check_wording_required(prose) + check_volume(body)
 
