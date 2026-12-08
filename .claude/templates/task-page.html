@@ -262,6 +262,27 @@ details.rec ul { padding-left: 1.2em; font-size: 13.5px; color: var(--ink-2); }
   .card { padding: 16px; }
   .card[data-k="q"] p { max-width: none; }
 }
+
+/* 1周目のコード（スタートから10分だけ見せる） */
+.walk { margin-top: 28px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; background: var(--surface); border: 1.5px solid var(--accent); border-radius: 18px; padding: 18px 22px; box-shadow: var(--shadow); }
+.walk .k { display: block; font: 700 11px var(--f-num); letter-spacing: .16em; color: var(--accent-ink); }
+.walk h2 { margin: 2px 0 0; font-size: 18px; font-weight: 900; }
+.walk p { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
+.walk .start { margin-left: auto; flex: none; border: 0; background: var(--accent); color: #fff; font-weight: 700; padding: 10px 20px; border-radius: 99px; cursor: pointer; }
+.walk .start:hover { background: var(--accent-ink); }
+.walk.over { border: 1px solid var(--line); background: var(--sunken); box-shadow: none; padding: 12px 20px; }
+.walk.over p { margin: 0; color: var(--muted); }
+.timer { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 14px; margin: 28px -12px 18px; padding: 10px 12px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.timer .lbl { font: 700 11px var(--f-num); letter-spacing: .16em; color: var(--accent-ink); }
+.timer .clock { font: 700 28px/1 var(--f-num); font-variant-numeric: tabular-nums; }
+.timer .track { flex: 1; height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
+.timer .track i { display: block; height: 100%; background: var(--ink); transition: width 1s linear; }
+.timer.last .clock { color: var(--accent); }
+.timer.last .track i { background: var(--accent); }
+@media (max-width: 960px) {
+  .walk { padding: 16px; }
+  .walk .start { margin-left: 0; width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -481,14 +502,68 @@ function setupChecks(el, t, partNo) {
   update();
 }
 
+/* ---------- 1周目のコード ---------- */
+// スタートを押した時刻をブラウザに覚えておき、10分たったら手本のコードを出さない（再読み込みしても戻らない）
+const WALK_SECONDS = 600;
+const walkStarts = {}; // localStorage が使えないときの控え
+const walkKey = t => `swift-daily:${t.id}:walk-start`;
+const walkLeft = t => {
+  const start = Number(store.get(walkKey(t)) || walkStarts[t.id] || 0);
+  return start ? WALK_SECONDS - Math.floor((Date.now() - start) / 1000) : null;
+};
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+let walkTimer;
+
+function walkCardHTML(t) {
+  if (!t.walkthrough) return "";
+  if (walkLeft(t) === null) return `
+    <div class="walk" id="walk">
+      <div><span class="k">ROUND 1</span><h2>1周目：手本のコードを10分見る</h2>
+      <p>スタートすると、今日の課題の手本のコードが10分間だけ出ます。0:00 になると消えて、この課題ページに戻ります。見られるのは1回だけです。</p></div>
+      <button class="start" id="walkStart">スタート（${mmss(WALK_SECONDS)}）</button>
+    </div>`;
+  return `<div class="walk over"><p>1周目の手本のコードは見終わりました。2周目は手本を見ずに書きます。</p></div>`;
+}
+
+function renderWalk(t, heroHtml) {
+  const main = document.getElementById("main");
+  if (observer) observer.disconnect();
+  main.innerHTML = heroHtml + `<div class="timer" role="timer"><span class="lbl">1周目のコード</span><b class="clock"></b><div class="track"><i></i></div></div><div class="cards" id="secs"></div>`;
+  const wrap = document.getElementById("secs"), holder = document.createElement("div");
+  holder.innerHTML = window.marked ? marked.parse(t.walkthrough, { gfm: true }) : `<div class="raw">${esc(t.walkthrough)}</div>`;
+  takeUntil(holder, ["H3"]).forEach(n => { if (n.nodeType === 1) { decorate(n, t); wrap.appendChild(n); } });
+  while (holder.firstElementChild) {
+    const h3 = holder.firstElementChild; h3.remove();
+    wrap.appendChild(card(h3, takeUntil(holder, ["H3"]), t, "walk"));
+  }
+  const timer = main.querySelector(".timer"), clock = timer.querySelector(".clock"), bar = timer.querySelector(".track i");
+  const tick = () => {
+    const left = walkLeft(t);
+    if (left <= 0) { clearInterval(walkTimer); renderTask(t); window.scrollTo({ top: 0 }); return; }
+    clock.textContent = mmss(left);
+    bar.style.width = `${left / WALK_SECONDS * 100}%`;
+    timer.classList.toggle("last", left <= 60);
+  };
+  tick();
+  walkTimer = setInterval(tick, 1000);
+}
+
 function renderTask(t) {
   const main = document.getElementById("main");
+  clearInterval(walkTimer);
   if (!t) { main.innerHTML = '<div class="empty">カレンダーの課題を選んでください。</div>'; return; }
   const frag = document.createElement("div");
   frag.innerHTML = window.marked ? marked.parse(t.body.replace(/^# .*\n/, ""), { gfm: true }) : `<div class="raw">${esc(t.body)}</div>`;
 
   let html = heroHTML(t, frag);
-  main.innerHTML = html + '<nav class="tabs" id="tabs"></nav><div id="secs"></div>';
+  if (t.walkthrough && walkLeft(t) > 0) { renderWalk(t, html); return; }
+  main.innerHTML = html + walkCardHTML(t) + '<nav class="tabs" id="tabs"></nav><div id="secs"></div>';
+  const startBtn = document.getElementById("walkStart");
+  if (startBtn) startBtn.onclick = () => {
+    walkStarts[t.id] = Date.now();
+    store.set(walkKey(t), String(walkStarts[t.id]));
+    renderTask(t);
+  };
   const secs = document.getElementById("secs"), tabs = document.getElementById("tabs");
   const records = [];
   let i = 0;
@@ -497,7 +572,7 @@ function renderTask(t) {
     const h2 = frag.firstElementChild; h2.remove();
     const title = h2.textContent.trim();
     const body = takeUntil(frag, ["H2"]);
-    if (/^(途中で|未達成|前回から)/.test(title)) { records.push([title, body]); continue; }
+    if (/^(途中で|未達成|前回から|学ぶ前)/.test(title)) { records.push([title, body]); continue; }
     const sec = document.createElement("section");
     sec.className = "sec"; sec.id = `sec-${i++}`;
     const pm = title.match(/^パート(\d)\s*[：:]?\s*(.*?)\s*(?:（(?:約)?([^）]*?(?:時間|分))）)?$/);
