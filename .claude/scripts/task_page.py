@@ -14,7 +14,7 @@ tasks/YYYY-MM-DD.md を読み、.claude/templates/task-page.html に埋め込ん
 「状態」が実施中なら今日まで。日付がなければ1日だけ。
 「## 1周目のコード」の節は課題文から外し、課題ページがスタートから10分だけ見せる。
 """
-import argparse, datetime, json, os, re, sys, tempfile
+import argparse, datetime, hashlib, json, os, re, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +65,8 @@ def load(path, today):
         "area": field(admin, "区分"),
         "body": body,
         "walkthrough": walkthrough,
+        # 手本を作り直したら、課題ページがもう一度10分見せられるように、手本ごとの印を付ける
+        "walkVersion": hashlib.sha1(walkthrough.encode("utf-8")).hexdigest()[:8] if walkthrough else "",
     }
 
 
