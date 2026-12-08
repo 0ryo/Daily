@@ -506,7 +506,7 @@ function setupChecks(el, t, partNo) {
 // スタートを押した時刻をブラウザに覚えておき、10分たったら手本のコードを出さない（再読み込みしても戻らない）
 const WALK_SECONDS = 600;
 const walkStarts = {}; // localStorage が使えないときの控え
-const walkKey = t => `swift-daily:${t.id}:walk-start`;
+const walkKey = t => `swift-daily:${t.id}:${t.walkVersion || ""}:walk-start`;
 const walkLeft = t => {
   const start = Number(store.get(walkKey(t)) || walkStarts[t.id] || 0);
   return start ? WALK_SECONDS - Math.floor((Date.now() - start) / 1000) : null;
