@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct ClothingItem {
+struct ClothingItem: Equatable {
     let name: String
     let brand: String
     let category: ClothingCategory

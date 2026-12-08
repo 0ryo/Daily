@@ -59,20 +59,31 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let selectedRow = indexPath.row
-        let itemDetailViewController = ItemDetailViewController(item: items[selectedRow])
+        let dividedItems = ClothingItem.divide(items: items)
+        let categorizedItem: [ClothingItem] = dividedItems[ClothingCategory.allCases[indexPath.section]] ?? []
+        let item = categorizedItem[indexPath.row]
+        guard let index = items.firstIndex(of: item) else { return } // 選んだ行の実際のindexを特定する
+        
+        let itemDetailViewController = ItemDetailViewController(item: items[index])
         navigationController?.pushViewController(itemDetailViewController, animated: true)
         itemDetailViewController.onChange = { [weak self] item in
-            self?.items[selectedRow] = item
-            tableView.reloadRows(at: [indexPath], with: .automatic)
+            self?.items[index] = item
+            self?.tableView.reloadData()
         }
         tableView.deselectRow(at: indexPath, animated: true)
     }
     
+    // スワイプで削除
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
-        items.remove(at: indexPath.row)
+        let dividedItems = ClothingItem.divide(items: items)
+        let categorizedItem: [ClothingItem] = dividedItems[ClothingCategory.allCases[indexPath.section]] ?? []
+        let item = categorizedItem[indexPath.row]
+        guard let index = items.firstIndex(of: item) else { return }
+        
+        items.remove(at: index)
         let indexPaths = [indexPath]
         tableView.deleteRows(at: indexPaths, with: .automatic)
+        tableView.reloadData()
     }
     
     func numberOfSections(in tableView: UITableView) -> Int {
@@ -80,7 +91,15 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        return ClothingCategory.allCases[section].displayName
+        let category = ClothingCategory.allCases[section]
+        let categoryName = category.displayName
+        var itemCount: Int = 0
+        for item in items where item.category == category {
+            itemCount += 1
+        }
+        
+        guard itemCount > 0 else { return nil }
+        return "\(categoryName) - \(itemCount)"
     }
 }
 
