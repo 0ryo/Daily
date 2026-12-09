@@ -16,7 +16,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         
         self.window = UIWindow(windowScene: windowScene)
-        let store = ClothingItemStore
+        let store = ClothingStore()
         self.window?.rootViewController = UINavigationController(rootViewController: ItemListViewController(store: store))
         self.window?.makeKeyAndVisible()
     }

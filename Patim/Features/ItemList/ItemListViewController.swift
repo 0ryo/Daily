@@ -10,16 +10,17 @@ import UIKit
 final class ItemListViewController: UIViewController {
     private let cellIdentifier = "ItemCell"
     private let store: ClothingStore
-    private var items: [ClothingItem] = [
-        ClothingItem(name: "白Tシャツ", brand: "UNIQLO", category: .tops, isReusableBeforeWash: false),
-        ClothingItem(name: "デニム", brand: "Levi's", category: .pants, isReusableBeforeWash: true),
-        ClothingItem(name: "ニット", brand: "Cornier", category: .tops, isReusableBeforeWash: true),
-        ClothingItem(name: "MA-1", brand: "Entire Studios", category: .outer, isReusableBeforeWash: true),
-        ClothingItem(name: "靴下", brand: "UNIQLO", category: .other, isReusableBeforeWash: false),
-    ].compactMap{ $0 }
     
     @IBOutlet private weak var tableView: UITableView!
     
+    init(store: ClothingStore) {
+        self.store = store
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("aaaaa")
+    }
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = "アイテム一覧"
@@ -39,12 +40,12 @@ final class ItemListViewController: UIViewController {
 
 extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        let dividedItems = ClothingItem.divide(items: items)
+        let dividedItems = ClothingItem.divide(items: store.clothes)
         return dividedItems[ClothingCategory.allCases[section]]?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let dividedItems = ClothingItem.divide(items: items)
+        let dividedItems = ClothingItem.divide(items: store.clothes)
         let categorizedItem: [ClothingItem] = dividedItems[ClothingCategory.allCases[indexPath.section]] ?? []
         let item = categorizedItem[indexPath.row]
         
@@ -60,15 +61,15 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let dividedItems = ClothingItem.divide(items: items)
+        let dividedItems = ClothingItem.divide(items: store.clothes)
         let categorizedItem: [ClothingItem] = dividedItems[ClothingCategory.allCases[indexPath.section]] ?? []
         let item = categorizedItem[indexPath.row]
-        guard let index = items.firstIndex(of: item) else { return } // 選んだ行の実際のindexを特定する
+        guard let index = store.clothes.firstIndex(of: item) else { return } // 選んだ行の実際のindexを特定する
         
-        let itemDetailViewController = ItemDetailViewController(item: items[index])
+        let itemDetailViewController = ItemDetailViewController(item: store.clothes[index])
         navigationController?.pushViewController(itemDetailViewController, animated: true)
         itemDetailViewController.onChange = { [weak self] item in
-            self?.items[index] = item
+            self?.store.replace(at: index, with: item)
             self?.tableView.reloadData()
         }
         tableView.deselectRow(at: indexPath, animated: true)
@@ -76,12 +77,12 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
     
     // スワイプで削除
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
-        let dividedItems = ClothingItem.divide(items: items)
+        let dividedItems = ClothingItem.divide(items: store.clothes)
         let categorizedItem: [ClothingItem] = dividedItems[ClothingCategory.allCases[indexPath.section]] ?? []
         let item = categorizedItem[indexPath.row]
-        guard let index = items.firstIndex(of: item) else { return }
+        guard let index = store.clothes.firstIndex(of: item) else { return }
         
-        items.remove(at: index)
+        store.remove(index)
         let indexPaths = [indexPath]
         tableView.deleteRows(at: indexPaths, with: .automatic)
         tableView.reloadData()
@@ -95,7 +96,7 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
         let category = ClothingCategory.allCases[section]
         let categoryName = category.displayName
         var itemCount: Int = 0
-        for item in items where item.category == category {
+        for item in store.clothes where item.category == category {
             itemCount += 1
         }
         
@@ -106,7 +107,7 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
 
 extension ItemListViewController: ItemRegisterViewControllerDelegate {
     func itemRegisterViewController(_ viewController: ItemRegisterViewController, didRegister item: ClothingItem) {
-        items.append(item)
+        store.append(item)
         tableView.reloadData()
     }
 }

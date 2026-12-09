@@ -15,7 +15,7 @@ class ClothingStore {
         ClothingItem(name: "靴下", brand: "UNIQLO", category: .other, isReusableBeforeWash: false),
     ].compactMap{ $0 }
     
-    func add(_ item: ClothingItem) {
+    func append(_ item: ClothingItem) {
         clothes.append(item)
     }
     
