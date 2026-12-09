@@ -7,11 +7,19 @@
 
 import Foundation
 
-struct ClothingItem {
+struct ClothingItem: Equatable {
     let name: String
     let brand: String
     let category: ClothingCategory
     let isReusableBeforeWash: Bool
+    
+    static func divide(items: [ClothingItem]) -> [ClothingCategory: [ClothingItem]] {
+        let tops: [ClothingItem] = items.filter { $0.category == .tops }
+        let pants: [ClothingItem] = items.filter { $0.category == .pants }
+        let outer: [ClothingItem] = items.filter { $0.category == .outer }
+        let other: [ClothingItem] = items.filter { $0.category == .other }
+        return [.tops: tops, .pants: pants, .outer: outer, .other: other]
+    }
     
     init?(name: String, brand: String, category: ClothingCategory, isReusableBeforeWash: Bool) {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
