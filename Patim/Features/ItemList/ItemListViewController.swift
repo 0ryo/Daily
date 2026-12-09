@@ -19,8 +19,13 @@ final class ItemListViewController: UIViewController {
     }
     
     required init?(coder: NSCoder) {
-        fatalError("aaaaa")
+        fatalError("init(coder:) has not been implemented")
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        tableView.reloadData()
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = "アイテム一覧"
@@ -32,8 +37,7 @@ final class ItemListViewController: UIViewController {
         tableView.delegate = self
     }
     @objc private func didTapRegister() {
-        let itemRegisterViewController = ItemRegisterViewController()
-        itemRegisterViewController.delegate = self
+        let itemRegisterViewController = ItemRegisterViewController(store: store)
         navigationController?.pushViewController(itemRegisterViewController, animated: true)
     }
 }
@@ -66,12 +70,8 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
         let item = categorizedItem[indexPath.row]
         guard let index = store.clothes.firstIndex(of: item) else { return } // 選んだ行の実際のindexを特定する
         
-        let itemDetailViewController = ItemDetailViewController(item: store.clothes[index])
+        let itemDetailViewController = ItemDetailViewController(item: store.clothes[index], store: store, index: index)
         navigationController?.pushViewController(itemDetailViewController, animated: true)
-        itemDetailViewController.onChange = { [weak self] item in
-            self?.store.replace(at: index, with: item)
-            self?.tableView.reloadData()
-        }
         tableView.deselectRow(at: indexPath, animated: true)
     }
     
@@ -102,12 +102,5 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
         
         guard itemCount > 0 else { return nil }
         return "\(categoryName) - \(itemCount)"
-    }
-}
-
-extension ItemListViewController: ItemRegisterViewControllerDelegate {
-    func itemRegisterViewController(_ viewController: ItemRegisterViewController, didRegister item: ClothingItem) {
-        store.append(item)
-        tableView.reloadData()
     }
 }
