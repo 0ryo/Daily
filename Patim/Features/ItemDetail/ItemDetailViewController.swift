@@ -12,7 +12,6 @@ class ItemDetailViewController: UIViewController {
     private let index: Int
     
     private var item: ClothingItem
-    var onChange: ((ClothingItem) -> Void)?
     
     @IBOutlet private weak var nameLabel: UILabel!
     @IBOutlet private weak var brandLabel: UILabel!
@@ -24,7 +23,6 @@ class ItemDetailViewController: UIViewController {
         itemEditViewController.onEdited = { [weak self] editedItem in
             self?.item = editedItem
             self?.updateLabels()
-            self?.onChange?(editedItem)
             
             guard let index = self?.index else { return }
             self?.store.replace(at: index, with: editedItem)
