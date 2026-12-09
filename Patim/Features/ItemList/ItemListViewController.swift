@@ -9,6 +9,7 @@ import UIKit
 
 final class ItemListViewController: UIViewController {
     private let cellIdentifier = "ItemCell"
+    private let store: ClothingStore
     private var items: [ClothingItem] = [
         ClothingItem(name: "白Tシャツ", brand: "UNIQLO", category: .tops, isReusableBeforeWash: false),
         ClothingItem(name: "デニム", brand: "Levi's", category: .pants, isReusableBeforeWash: true),
