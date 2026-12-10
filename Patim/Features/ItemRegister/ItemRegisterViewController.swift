@@ -25,7 +25,11 @@ final class ItemRegisterViewController: UIViewController {
             registerErrorLabel.text = "名前とブランド名を入力してください"
             return
         }
-        store.append(newClothingItem)
+        do {
+            try store.append(newClothingItem)
+        } catch {
+            print("追加に失敗しました")
+        }
         registerErrorLabel.isHidden = true
         self.navigationController?.popViewController(animated: true)
     }
