@@ -76,7 +76,7 @@
 | 完了（2026-12-01） | `feature/item-detail` | 一覧のタップで服の詳細画面へ進み、名前・カテゴリ・毎回は洗わない服かを表示する | UINavigationController、画面への値の渡し方 |
 | 完了（2026-12-05） | `feature/item-edit-delete` | 詳細から編集画面を開き、結果をクロージャで返す。一覧のスワイプで削除する | クロージャ、`[weak self]`、UITableView の削除 |
 | 完了（2026-12-08） | `feature/item-sections` | 一覧をカテゴリごとのセクションに分ける | `Dictionary(grouping:by:)`、`CaseIterable`、`sorted` |
-| 未着手 | `feature/item-store` | 服の配列を `ClothingItemStore`（class）にまとめ、一覧・登録・編集の画面が同じ Store を使う | 参照型と値型、単一の持ち主 |
+| 完了（2026-12-09） | `feature/item-store` | 服の配列を `ClothingItemStore`（class）にまとめ、一覧・登録・編集の画面が同じ Store を使う | 参照型と値型、単一の持ち主 |
 
 ### Phase 2：コーデ記録・画像・保存・集計
 | 状態 | ブランチ | 内容 | 主なトピック |
@@ -131,7 +131,7 @@ Phase 5 のあとは、App1 の公開準備（Apple Developer Program、CI、Tes
 ## 6. 進捗
 | Phase | 開始 | 完了 | メモ |
 |---|---|---|---|
-| 1 | 2026-11-21 | | |
+| 1 | 2026-11-21 | 2026-12-09 | |
 | 2 | | | |
 | 3 | | | |
 | 4 | | | |
