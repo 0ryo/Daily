@@ -9,8 +9,8 @@ import UIKit
 
 final class ItemRegisterViewController: UIViewController {
     
+    private let store: ClothingStore
     private var selectedCategory: ClothingCategory = .tops
-    weak var delegate: ItemRegisterViewControllerDelegate?
     
     @IBOutlet private weak var nameField: UITextField!
     @IBOutlet private weak var brandField: UITextField!
@@ -25,9 +25,18 @@ final class ItemRegisterViewController: UIViewController {
             registerErrorLabel.text = "名前とブランド名を入力してください"
             return
         }
+        store.append(newClothingItem)
         registerErrorLabel.isHidden = true
-        delegate?.itemRegisterViewController(self, didRegister: newClothingItem)
         self.navigationController?.popViewController(animated: true)
+    }
+    
+    init(store: ClothingStore) {
+        self.store = store
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
     }
     
     override func viewDidLoad() {
@@ -46,10 +55,6 @@ final class ItemRegisterViewController: UIViewController {
         nameField.delegate = self
         brandField.delegate = self
     }
-}
-
-protocol ItemRegisterViewControllerDelegate: AnyObject {
-    func itemRegisterViewController(_ viewController: ItemRegisterViewController, didRegister item: ClothingItem)
 }
 
 extension ItemRegisterViewController: UITextFieldDelegate {

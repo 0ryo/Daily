@@ -8,8 +8,10 @@
 import UIKit
 
 class ItemDetailViewController: UIViewController {
+    private let store: ClothingStore
+    private let index: Int
+    
     private var item: ClothingItem
-    var onChange: ((ClothingItem) -> Void)?
     
     @IBOutlet private weak var nameLabel: UILabel!
     @IBOutlet private weak var brandLabel: UILabel!
@@ -21,8 +23,12 @@ class ItemDetailViewController: UIViewController {
         itemEditViewController.onEdited = { [weak self] editedItem in
             self?.item = editedItem
             self?.updateLabels()
-            self?.onChange?(editedItem)
+            
+            guard let index = self?.index else { return }
+            self?.store.replace(at: index, with: editedItem)
         }
+        
+        
         if let sheet = itemEditViewController.sheetPresentationController {
             sheet.detents = [.medium()]
         }
@@ -42,8 +48,10 @@ class ItemDetailViewController: UIViewController {
         isReusableLabel.text = item.isReusableBeforeWash ? "洗わない" : "洗う"
     }
     
-    init(item: ClothingItem) {
+    init(item: ClothingItem, store: ClothingStore, index: Int) {
         self.item = item
+        self.store = store
+        self.index = index
         super.init(nibName: nil, bundle: nil)
     }
     
