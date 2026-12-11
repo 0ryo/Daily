@@ -20,7 +20,7 @@ class ClothingStore {
     
     func load() throws {
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
-            clothes.append(contentsOf: initialClothes)
+            clothes = initialClothes
             return
         }
         
