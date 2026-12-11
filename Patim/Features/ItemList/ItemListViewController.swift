@@ -25,6 +25,7 @@ final class ItemListViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         do {
             try store.load()
+            tableView.reloadData()
         } catch {
             showErrorAlert(message: "データの読み込みに失敗しました。")
         }
@@ -93,12 +94,10 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
         
         do {
             try store.remove(index)
+            tableView.reloadData()
         } catch {
             showErrorAlert(message: "削除できませんでした")
         }
-        let indexPaths = [indexPath]
-        tableView.deleteRows(at: indexPaths, with: .automatic)
-        tableView.reloadData()
     }
     
     func numberOfSections(in tableView: UITableView) -> Int {
