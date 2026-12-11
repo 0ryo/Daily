@@ -29,6 +29,11 @@ final class ItemListViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = "アイテム一覧"
+        do {
+            try store.load()
+        } catch {
+            print("ロードできませんでした")
+        }
         let registerButton = UIBarButtonItem(image: UIImage(systemName: "plus.app"), style: .plain, target: self, action: #selector(didTapRegister))
         navigationItem.rightBarButtonItem = registerButton
        
@@ -82,7 +87,11 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
         let item = categorizedItem[indexPath.row]
         guard let index = store.clothes.firstIndex(of: item) else { return }
         
-        store.remove(index)
+        do {
+            try store.remove(index)
+        } catch {
+            print("削除できませんでした")
+        }
         let indexPaths = [indexPath]
         tableView.deleteRows(at: indexPaths, with: .automatic)
         tableView.reloadData()
