@@ -28,7 +28,7 @@ class ItemDetailViewController: UIViewController {
             do {
                 try self?.store.replace(at: index, with: editedItem)
             } catch {
-                print("更新できませんでした")
+                showErrorAlert(message: "データの更新に失敗しました。")
             }
         }
         

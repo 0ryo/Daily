@@ -28,7 +28,7 @@ final class ItemRegisterViewController: UIViewController {
         do {
             try store.append(newClothingItem)
         } catch {
-            print("追加に失敗しました")
+            showErrorAlert(message: "データの保存に失敗しました。")
         }
         registerErrorLabel.isHidden = true
         self.navigationController?.popViewController(animated: true)

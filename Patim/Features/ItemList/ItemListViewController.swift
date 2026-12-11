@@ -23,7 +23,11 @@ final class ItemListViewController: UIViewController {
     }
     
     override func viewWillAppear(_ animated: Bool) {
-        tableView.reloadData()
+        do {
+            try store.load()
+        } catch {
+            showErrorAlert(message: "データの読み込みに失敗しました。")
+        }
     }
     
     override func viewDidLoad() {
@@ -32,7 +36,7 @@ final class ItemListViewController: UIViewController {
         do {
             try store.load()
         } catch {
-            print("ロードできませんでした")
+            showErrorAlert(message: "データの読み込みに失敗しました。")
         }
         let registerButton = UIBarButtonItem(image: UIImage(systemName: "plus.app"), style: .plain, target: self, action: #selector(didTapRegister))
         navigationItem.rightBarButtonItem = registerButton
@@ -90,7 +94,7 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
         do {
             try store.remove(index)
         } catch {
-            print("削除できませんでした")
+            showErrorAlert(message: "削除できませんでした")
         }
         let indexPaths = [indexPath]
         tableView.deleteRows(at: indexPaths, with: .automatic)
