@@ -1,177 +1,58 @@
-# 課題文の見本（2026-11-10 の課題を、2026-11-11 の短い形で書き直したもの）
+# 課題文の見本（2026-12-12 の設計課題）
 
-管理用の行は省いている。課題を作るときは、この見本の見出しの立て方（「### 種類 `型名`」）、処理の1行の書き方（「**いつ・どの関数**：何をする」）、「確かめること」のチェックリスト（「操作 → 期待する表示」）に合わせる。課題ページ（`.claude/templates/task-page.html`）は、この形を手がかりにカードを組み立てる。
+管理用の行と「## 1周目のコード」は省いている。課題を作るときは、この見本の並び（タイトル → ブランチ → パートごとの「条件」「使うトピック」「確かめること」→ 最後のパートの説明問題）に合わせる。課題ページ（`.claude/templates/task-page.html`）は、この形を手がかりにカードを組み立てる。
+
+この見本に書いていないもの（毎日同じルール、答え方、採点のしかた、経緯、タイトルの言い直し）は、課題文に書かない。毎日同じルールは `plan/rules.md` にある。
+
+設計課題でない日は、「### 条件」の代わりに「### 種類 `型名`」の見出しを型ごとに立て、役割の1文、プロパティの表、シグネチャと「目的・引数・戻り値」、「**いつ・どの関数**：何をする」の番号付きリストで書く（SKILL.md の「課題文の書き方」）。
 
 ---
 
-# 11/10（火）「読み終えた」を、デリゲートで前の画面に返す
+# 12/12（土）タブバーで服とコーデを切り替え、コーデを日付の新しい順に出す
 
-> 詳細画面のスイッチで決めた「読み終えた」を、デリゲートで前の画面に返し、ラベルに出します。
+- ブランチ：`patim/outfit-model`
 
-- 作業場所：`1110/`（iOS App・XIB + Auto Layout）
-- 想定時間：パート1 1.5時間／パート2 30分
-- パート1だけで提出してよいです。
+## パート1：タブバーとコーデの一覧を作る（3時間）
 
-## 守ること
-- `!` `try!` `as!` `try?` を使わない（`@IBOutlet` の `!` は除く）
-- `book` を書き換えるのは BookViewController だけ。BookDetailViewController は `delegate` で知らせる
-- 画面は XIB で作る。Main.storyboard には部品を置かない
-- ブランチ `1110` で PR を作る（マージは不要）
+### 条件
+- 画面の一番下にタブバーを置き、「服」のタブに服の一覧（`ItemListViewController`）、「コーデ」のタブにコーデの一覧を出す
+- 起動したときは「服」のタブを選んだ状態にする。服の一覧と、そこからの登録・詳細・編集への画面の移り方は今までと同じにする
+- 「服」と「コーデ」のタブは、それぞれ上にナビゲーションバーとタイトルを出す
+- コーデの型が持つのは日付だけにする（写真と着た服は持たない）
+- 見本のコーデは、2026年12月9日・10日・11日の3件にする。コードには、日付の古い順にも新しい順にもならない順番で書く
+- コーデの一覧は、1行に1件のコーデの日付を「2026年12月11日（金）」の形で出す。曜日は、端末の言語が英語でも日本語で出す
+- コーデの一覧は日付の新しい順に並べる。並べるコードは ViewController に書かず、ViewController 以外の型に置く
+- 新しい画面と XIB は、コーデの一覧の1つだけにする
+- コーデの保存は不要（起動し直すと見本の3件に戻ってよい）
 
-## パート1：スイッチの値をデリゲートで返す（1.5時間）
-
-### 構造体 `Book`
-読みたい本1冊。今日はファイルに保存しないので、Codable は不要です。
-
-| プロパティ | 型 | 意味 |
-|---|---|---|
-| `title` | String | 本の題名 |
-| `isFinished` | Bool | 読み終えたら `true` |
-
-### プロトコル `BookDetailViewControllerDelegate`
-詳細画面が、決めた結果を知らせる相手の決まり。`AnyObject` に準拠させます。
-
-```swift
-func bookDetailViewController(_ controller: BookDetailViewController, didSave isFinished: Bool)
-```
-- 目的：「保存」で決めた値を、`delegate` の相手に知らせる
-- 引数：`controller` は知らせる側の画面、`isFinished` は読み終えたかどうか
-- 戻り値：なし
-- 処理はプロトコルに書かず、BookViewController の extension に書く
-
-### 画面 `BookViewController`
-最初の画面。1冊の本の状態をラベルに出します。
-
-- プロパティ：`book`（Book。初期値は「坊っちゃん」、`isFinished` は `false`）
-- 部品：状態のラベル、「詳細へ」ボタン
-
-1. **起動したとき**：SceneDelegate で、BookViewController を最初の画面にした UINavigationController を window に入れる
-2. **`viewDidLoad()`**：`title` を「本棚」にし、`updateLabel()` を呼ぶ
-3. **`updateLabel()`**：ラベルを「坊っちゃん：読み終えた」か「坊っちゃん：まだ読んでいない」にする。題名は `book.title` を使う
-4. **「詳細へ」を押したとき**：XIB 名を指定して BookDetailViewController を作り、`delegate` に `self` を入れて push する
-5. **`bookDetailViewController(_:didSave:)`**：`book.isFinished` を受け取った値にし、`updateLabel()` を呼ぶ
-
-### 画面 `BookDetailViewController`
-読み終えたかどうかを決める画面です。
-
-- プロパティ：`delegate`（BookDetailViewControllerDelegate?。`weak var` で宣言する）
-- 部品：「読み終えた」のラベル、UISwitch（XIB でオフにしておく）、「保存」ボタン
-
-1. **「保存」を押したとき**：`delegate` に、自分と UISwitch のオン・オフを渡して知らせる
-2. 続けて pop で BookViewController に戻る
+### 使うトピック
+- `Date`・`Calendar`・`DateComponents`、[`date(from:)`](https://developer.apple.com/documentation/foundation/calendar/date(from:))：年・月・日から見本のコーデの日付を作る
+- [`DateFormatter`](https://developer.apple.com/documentation/foundation/dateformatter)・[`dateFormat`](https://developer.apple.com/documentation/foundation/dateformatter/dateformat)・[`locale`](https://developer.apple.com/documentation/foundation/dateformatter/locale)：`Date` を「2026年12月11日（金）」の形の文字列にする
+- [`sorted(by:)`](https://developer.apple.com/documentation/swift/array/sorted(by:))：コーデを日付の新しい順に並べる
+- [`UITabBarController`](https://developer.apple.com/documentation/uikit/uitabbarcontroller)・[`viewControllers`](https://developer.apple.com/documentation/uikit/uitabbarcontroller/viewcontrollers)：「服」と「コーデ」のタブを並べ、タブごとにナビゲーションを持たせる
+- `tabBarItem`、[`init(title:image:tag:)`](https://developer.apple.com/documentation/uikit/uitabbaritem/init(title:image:tag:))：タブの名前とアイコンを決める
+- `UINavigationController`・`UITableView`：コーデの一覧の上にタイトルを出し、1行に1件のコーデを出す
 
 ### 確かめること
-上から順に試し、「保存」で戻った画面のスクリーンショットを PR に貼ります。
+- [ ] Xcode で実行する → 画面の下に「服」と「コーデ」のタブが出て、「服」のタブで服の一覧が今までと同じ服で出る
+- [ ] 「コーデ」のタブを押す → 「2026年12月11日（金）」「2026年12月10日（木）」「2026年12月9日（水）」の順に3行出る
+- [ ] 「服」のタブを押す → どれか1行の服をタップする → 服の詳細が出て、画面の下にタブが出たままになる
 
-- [ ] 実行する → 「本棚」と「坊っちゃん：まだ読んでいない」が出る
-- [ ] 「詳細へ」→ スイッチをオン → 「保存」 → ラベルが「坊っちゃん：読み終えた」に変わる
+## パート2：「＋」でコーデを足す（1時間）
 
-## パート2：開いたときにスイッチを合わせる（30分）
+### 条件
+- コーデの一覧の右上に「＋」ボタンを置き、押した日時のコーデを1件足す
+- 足したコーデも、日付の新しい順に並べて出す
+- 「服」のタブへ切り替えてから「コーデ」のタブへ戻っても、足したコーデが残っている
 
-### 画面 `BookDetailViewController`
-- プロパティを足す：`isFinished`（Bool。初期値は `false`）
-
-1. **`viewDidLoad()`**：UISwitch のオン・オフを `isFinished` に合わせる
-
-### 画面 `BookViewController`
-1. **「詳細へ」を押したとき**：push する前に、BookDetailViewController の `isFinished` に `book.isFinished` を入れる
+### 使うトピック
+- [`Date()`](https://developer.apple.com/documentation/foundation/date/init())：「＋」を押した日時を得る
+- `UIBarButtonItem`：コーデの一覧の右上にボタンを置く
 
 ### 確かめること
-パート1の続きとして、アプリを止めずに試します。
-
-- [ ] 「詳細へ」 → スイッチがオンになっている → オフにして、「保存」を押さずに戻る → ラベルは「読み終えた」のまま
+- [ ] 「コーデ」のタブを押す → 「＋」を押す → 試した日の日付（12/12 なら「2026年12月12日（土）」）が一番上に出て、4行になる
+- [ ] 「服」のタブを押す → 「コーデ」のタブを押す → 試した日の日付が一番上のまま、4行出る
 
 ### 説明問題
-2つのクラスのインスタンスがお互いを強く参照し合うと、ほかから参照されなくなっても、2つともメモリから解放されないのはなぜか？
+「＋」でコーデを足したとき、足したコーデが一覧の一番上に出るのはなぜか？
 
-## 参考
-- [Protocols](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/)：「Delegation」と「Class-Only Protocols」の節
-- [Automatic Reference Counting](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/)：`weak` を付ける理由
-- [UISwitch](https://developer.apple.com/documentation/uikit/uiswitch)：オン・オフを切り替える部品
-- [init(nibName:bundle:)](https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:))：XIB の画面をコードで作る
-- [pushViewController(_:animated:)](https://developer.apple.com/documentation/uikit/uinavigationcontroller/pushviewcontroller(_:animated:))：次の画面を出す
-- [popViewController(animated:)](https://developer.apple.com/documentation/uikit/uinavigationcontroller/popviewcontroller(animated:))：前の画面に戻る
-
-## 1周目のコード
-
-### 構造体 `Book`
-読みたい本1冊の値を持ちます。
-
-```swift
-struct Book {
-    let title: String
-    var isFinished: Bool
-}
-```
-
-### プロトコル `BookDetailViewControllerDelegate`
-詳細画面が、決めた値を知らせる相手の決まりです。
-
-```swift
-// weak で持てるのはクラスだけなので、AnyObject に準拠させる
-protocol BookDetailViewControllerDelegate: AnyObject {
-    func bookDetailViewController(_ controller: BookDetailViewController, didSave isFinished: Bool)
-}
-```
-
-### 画面 `BookDetailViewController`
-スイッチの値を `delegate` に知らせて、前の画面に戻ります。
-
-- XIB に「読み終えた」のラベル、UISwitch、「保存」ボタンを置く
-- UISwitch を `finishedSwitch` に、「保存」ボタンを `didTapSave(_:)` に接続する
-
-```swift
-final class BookDetailViewController: UIViewController {
-    // 強く持つと BookViewController とお互いを離さなくなるので weak にする
-    weak var delegate: BookDetailViewControllerDelegate?
-    var isFinished = false
-
-    @IBOutlet private weak var finishedSwitch: UISwitch!
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        finishedSwitch.isOn = isFinished
-    }
-
-    @IBAction private func didTapSave(_ sender: UIButton) {
-        delegate?.bookDetailViewController(self, didSave: finishedSwitch.isOn)
-        navigationController?.popViewController(animated: true)
-    }
-}
-```
-
-### 画面 `BookViewController`
-`book` の状態をラベルに出し、詳細画面からの知らせで `book` を書き換えます。
-
-```swift
-final class BookViewController: UIViewController {
-    private var book = Book(title: "坊っちゃん", isFinished: false)
-
-    @IBOutlet private weak var statusLabel: UILabel!
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        title = "本棚"
-        updateLabel()
-    }
-
-    private func updateLabel() {
-        let status = book.isFinished ? "読み終えた" : "まだ読んでいない"
-        statusLabel.text = "\(book.title)：\(status)"
-    }
-
-    @IBAction private func didTapDetail(_ sender: UIButton) {
-        let detail = BookDetailViewController(nibName: "BookDetailViewController", bundle: nil)
-        detail.delegate = self
-        detail.isFinished = book.isFinished
-        navigationController?.pushViewController(detail, animated: true)
-    }
-}
-
-extension BookViewController: BookDetailViewControllerDelegate {
-    func bookDetailViewController(_ controller: BookDetailViewController, didSave isFinished: Bool) {
-        book.isFinished = isFinished
-        updateLabel()
-    }
-}
-```
