@@ -12,13 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <style>
-/* デザインの規則：麻色の地に白いカード、色は「完了」の緑1色だけ。見出しは太字にしない。ボタンはカプセル形。影とグラデーションは使わない。
+/* デザインの規則：麻色の地に白いカード、色は緑1色だけ（完了の印、パートと分類の目印、リンク、期待する表示、残り時間に使う）。見出しは太字にしない。ボタンはカプセル形。影とグラデーションは使わない。
    面は3段まで（地 → 白いカード → 石色）。強調は色ではなく、面の濃さ（白 → 石色 → 黒）で付ける。余白は6px 刻み。 */
 :root {
   --canvas: #edede8; --surface: #ffffff; --stone: #dbdbd2; --pebble: #c0c0c0; --quartz: #d0d0c8;
   --ink: #292929; --iron: #353535; --caption: #6f6f6e; --ash: #8f8f8e; --line: #0000001f;
   --cta-bg: #141414; --cta-ink: #ffffff;           /* 黒いカプセル（主なボタン）と、反転した面 */
-  --lime: #4cc02b;                                  /* 色はこの1色だけ。完了の印とチェックにだけ使う */
+  --lime: #4cc02b;                                  /* 色はこの1色だけ */
+  --lime-soft: rgba(76, 192, 43, .16); --lime-ink: #2f7d18;   /* 緑の薄い面と、白い地で読める濃さの緑の文字 */
   --code-bg: #141414; --code-ink: #edede8;
   --glass: rgba(237, 237, 232, .72);
   --f-body: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
@@ -31,6 +32,7 @@
     --cta-bg: #edede8; --cta-ink: #141414;
     --code-bg: #0c0c0b; --code-ink: #edede8;
     --glass: rgba(22, 22, 21, .72);
+    --lime-soft: rgba(76, 192, 43, .2); --lime-ink: #8fdc72;
   }
 }
 :root[data-theme="dark"] {
@@ -39,6 +41,7 @@
   --cta-bg: #edede8; --cta-ink: #141414;
   --code-bg: #0c0c0b; --code-ink: #edede8;
   --glass: rgba(22, 22, 21, .72);
+  --lime-soft: rgba(76, 192, 43, .2); --lime-ink: #8fdc72;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -46,8 +49,8 @@ body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 16px/1
 button { font: inherit; color: inherit; }
 h1, h2, h3, h4 { font-weight: 400; letter-spacing: -0.01em; }
 code { font-family: var(--f-mono); font-size: .86em; background: var(--stone); padding: 1px 6px; border-radius: 3.75px; }
-a { color: var(--iron); text-decoration-color: var(--pebble); text-underline-offset: 3px; }
-a:hover { text-decoration-color: currentColor; }
+a { color: var(--iron); text-decoration-color: var(--lime); text-underline-offset: 3px; }
+a:hover { color: var(--lime-ink); }
 
 /* ボタン：主なボタンは黒いカプセル、それ以外は石色のカプセル */
 .pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 18px; border: 0; border-radius: 200px; cursor: pointer; white-space: nowrap; font-size: 14px; }
@@ -115,7 +118,7 @@ section.sec { margin-top: 72px; }
 
 /* パート：番号は石色のカプセル、作るものは太字にしない見出し */
 .part-h { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-.part-h .k { font-size: 12px; font-weight: 500; background: var(--stone); padding: 2px 12px; border-radius: 200px; }
+.part-h .k { display: inline-flex; align-items: center; height: 24px; line-height: 1; font-size: 12px; font-weight: 500; background: var(--lime-soft); color: var(--lime-ink); padding: 1px 12px 0; border-radius: 200px; }
 .part-h .time { font-size: 14px; color: var(--caption); }
 .part-h h2 { margin: 0; font-size: 27px; line-height: 1.3; flex-basis: 100%; order: 2; }
 .part-h .start { margin-left: auto; }
@@ -123,7 +126,7 @@ section.sec { margin-top: 72px; }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 24px; }
 .card-h { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
-.tag { font-size: 12px; font-weight: 500; padding: 1px 12px; border-radius: 200px; background: var(--stone); color: var(--ink); }
+.tag { display: inline-flex; align-items: center; height: 24px; line-height: 1; font-size: 12px; font-weight: 500; padding: 1px 12px 0; border-radius: 200px; background: var(--stone); color: var(--ink); }
 .card-h .name { min-width: 0; overflow-wrap: anywhere; font: 400 17px var(--f-mono); }
 .card-h .name.plain { font: 500 16px var(--f-body); }
 .card > p:first-of-type { margin-top: 0; color: var(--caption); }
@@ -132,11 +135,15 @@ section.sec { margin-top: 72px; }
 .card li { margin: 6px 0; }
 .card li::marker { color: var(--pebble); }
 /* 条件の分類（#### の見出し） */
-.card h4 { margin: 18px 0 0; font-size: 14px; font-weight: 500; color: var(--caption); }
-.card-h + h4 { margin-top: 6px; }
+.cgroup { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 6px 24px; padding: 12px 0; border-top: 1px solid var(--line); }
+.card-h + .cgroup { border-top: 0; padding-top: 6px; }
+.cgroup h4 { display: flex; align-items: center; align-self: start; gap: 9px; margin: 0; padding-top: 9px; font-size: 15px; line-height: 1.4; font-weight: 500; color: var(--ink); }
+.cgroup h4::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 9999px; background: var(--lime); }
+.cgroup ul { margin: 0; }
+.cgroup li { color: var(--iron); }
 .card pre { background: var(--code-bg); color: var(--code-ink); border-radius: 6px; padding: 12px 18px; overflow-x: auto; margin: 12px 0; }
 .card pre code { background: none; padding: 0; color: inherit; font-size: 13px; line-height: 1.7; }
-.card[data-k="topics"] a { font-family: var(--f-mono); font-size: .9em; }
+.card[data-k="topics"] a { font-family: var(--f-mono); font-size: .9em; text-decoration-thickness: 2px; }
 .tbl { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 6px; }
 .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .tbl th { background: var(--canvas); text-align: left; font-size: 12px; color: var(--caption); font-weight: 500; }
@@ -163,9 +170,9 @@ ul.checks input:checked { background: var(--lime); border-color: var(--lime); }
 ul.checks input:checked::after { content: "✓"; color: #fff; font-size: 12px; line-height: 1; }
 ul.checks li.on .flow { opacity: .5; }
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.act { background: var(--stone); border-radius: 200px; padding: 0 12px; font-size: 14px; }
+.act { display: inline-flex; align-items: center; min-height: 28px; line-height: 1.3; background: var(--stone); border-radius: 200px; padding: 3.5px 12px 2.5px; font-size: 14px; }
 .arr { color: var(--ash); font-size: 12px; }
-.exp { flex-basis: 100%; margin-top: 6px; font-weight: 500; }
+.exp { flex-basis: 100%; margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--lime); font-weight: 500; }
 
 /* 説明問題：反転した黒い面で、ほかのカードと分ける */
 .card[data-k="q"] { border: 0; background: var(--cta-bg); color: var(--cta-ink); }
@@ -178,7 +185,7 @@ ul.checks li.on .flow { opacity: .5; }
 .timer .lbl { font-size: 14px; color: var(--caption); }
 .timer .clock { font-size: 27px; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .timer .track { flex: 1; height: 6px; border-radius: 200px; background: var(--stone); overflow: hidden; }
-.timer .track i { display: block; height: 100%; background: var(--cta-bg); transition: width 1s linear; }
+.timer .track i { display: block; height: 100%; background: var(--lime); transition: width 1s linear; }
 
 .raw { white-space: pre-wrap; font: 13px/1.7 var(--f-mono); }
 .empty { color: var(--caption); font-size: 14px; padding: 6px 12px; }
@@ -196,6 +203,7 @@ ul.checks li.on .flow { opacity: .5; }
   section.sec { margin-top: 48px; }
   .card { padding: 18px; }
   .part-h .start { margin-left: 0; }
+  .cgroup { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -318,6 +326,12 @@ function takeUntil(frag, tags) {
 }
 
 function decorate(root) {
+  root.querySelectorAll(":scope > h4").forEach(h4 => {
+    const group = document.createElement("div"); group.className = "cgroup";
+    h4.before(group);
+    let n = h4;
+    while (n && !(n !== h4 && n.nodeType === 1 && /^H[1-4]$/.test(n.tagName))) { const next = n.nextSibling; group.appendChild(n); n = next; }
+  });
   root.querySelectorAll("table").forEach(tb => { const w = document.createElement("div"); w.className = "tbl"; tb.replaceWith(w); w.appendChild(tb); });
   root.querySelectorAll("a[href^='http']").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
   root.querySelectorAll("ol").forEach(ol => {
