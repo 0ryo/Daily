@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <style>
-/* デザインの規則：麻色の地に白いカード、色は緑1色だけ（完了の印、パートと分類の目印、リンク、期待する表示、残り時間に使う）。見出しは太字にしない。ボタンはカプセル形。影とグラデーションは使わない。
+/* デザインの規則：麻色の地に白いカード、色は緑1色だけ（完了の印、パートと分類の目印、マウスを乗せたリンク、期待する表示、残り時間に使う）。見出しは太字にしない。ボタンはカプセル形。影とグラデーションは使わない。
    面は3段まで（地 → 白いカード → 石色）。強調は色ではなく、面の濃さ（白 → 石色 → 黒）で付ける。余白は6px 刻み。 */
 :root {
   --canvas: #edede8; --surface: #ffffff; --stone: #dbdbd2; --pebble: #c0c0c0; --quartz: #d0d0c8;
@@ -49,8 +49,8 @@ body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 16px/1
 button { font: inherit; color: inherit; }
 h1, h2, h3, h4 { font-weight: 400; letter-spacing: -0.01em; }
 code { font-family: var(--f-mono); font-size: .86em; background: var(--stone); padding: 1px 6px; border-radius: 3.75px; }
-a { color: var(--iron); text-decoration-color: var(--lime); text-underline-offset: 3px; }
-a:hover { color: var(--lime-ink); }
+a { color: var(--iron); text-decoration-color: var(--pebble); text-underline-offset: 3px; }
+a:hover { color: var(--lime-ink); text-decoration-color: var(--lime); }
 
 /* ボタン：主なボタンは黒いカプセル、それ以外は石色のカプセル */
 .pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 18px; border: 0; border-radius: 200px; cursor: pointer; white-space: nowrap; font-size: 14px; }
@@ -143,7 +143,7 @@ section.sec { margin-top: 72px; }
 .cgroup li { color: var(--iron); }
 .card pre { background: var(--code-bg); color: var(--code-ink); border-radius: 6px; padding: 12px 18px; overflow-x: auto; margin: 12px 0; }
 .card pre code { background: none; padding: 0; color: inherit; font-size: 13px; line-height: 1.7; }
-.card[data-k="topics"] a { font-family: var(--f-mono); font-size: .9em; text-decoration-thickness: 2px; }
+.card[data-k="topics"] a { font-family: var(--f-mono); font-size: .9em; }
 .tbl { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 6px; }
 .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .tbl th { background: var(--canvas); text-align: left; font-size: 12px; color: var(--caption); font-weight: 500; }
