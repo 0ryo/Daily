@@ -268,7 +268,9 @@ details.rec ul { padding-left: 1.2em; font-size: 13.5px; color: var(--ink-2); }
 .walk .k { display: block; font: 700 11px var(--f-num); letter-spacing: .16em; color: var(--accent-ink); }
 .walk h2 { margin: 2px 0 0; font-size: 18px; font-weight: 900; }
 .walk p { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
-.walk .start { margin-left: auto; flex: none; border: 0; background: var(--accent); color: #fff; font-weight: 700; padding: 10px 20px; border-radius: 99px; cursor: pointer; }
+.walk .walk-btns { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.walk .walk-done { font-size: 13px; color: var(--muted); }
+.walk .start { flex: none; border: 0; background: var(--accent); color: #fff; font-weight: 700; padding: 10px 20px; border-radius: 99px; cursor: pointer; }
 .walk .start:hover { background: var(--accent-ink); }
 .walk.over { border: 1px solid var(--line); background: var(--sunken); box-shadow: none; padding: 12px 20px; }
 .walk.over p { margin: 0; color: var(--muted); }
@@ -281,7 +283,8 @@ details.rec ul { padding-left: 1.2em; font-size: 13.5px; color: var(--ink-2); }
 .timer.last .track i { background: var(--accent); }
 @media (max-width: 960px) {
   .walk { padding: 16px; }
-  .walk .start { margin-left: 0; width: 100%; }
+  .walk .walk-btns { margin-left: 0; width: 100%; }
+  .walk .start { width: 100%; }
 }
 </style>
 </head>
@@ -504,33 +507,44 @@ function setupChecks(el, t, partNo) {
 
 /* ---------- 1周目のコード ---------- */
 // スタートを押した時刻をブラウザに覚えておき、10分たったら手本のコードを出さない（再読み込みしても戻らない）
+// 手本をパートに分けた日は、パートごとにスタートと10分を持つ
 const WALK_SECONDS = 600;
 const walkStarts = {}; // localStorage が使えないときの控え
-const walkKey = t => `swift-daily:${t.id}:${t.walkVersion || ""}:walk-start`;
-const walkLeft = t => {
-  const start = Number(store.get(walkKey(t)) || walkStarts[t.id] || 0);
+const walksOf = t => t.walks || [];
+const walkKey = (t, w) => `swift-daily:${t.id}:${w.key ? `${w.key}:` : ""}${w.version || ""}:walk-start`;
+const walkLeft = (t, w) => {
+  const start = Number(store.get(walkKey(t, w)) || walkStarts[walkKey(t, w)] || 0);
   return start ? WALK_SECONDS - Math.floor((Date.now() - start) / 1000) : null;
 };
+const runningWalk = t => walksOf(t).find(w => (walkLeft(t, w) ?? 0) > 0);
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 let walkTimer;
 
 function walkCardHTML(t) {
-  if (!t.walkthrough) return "";
-  if (walkLeft(t) === null) return `
+  const walks = walksOf(t);
+  if (!walks.length) return "";
+  if (walks.every(w => walkLeft(t, w) !== null)) return `<div class="walk over"><p>1周目の手本のコードは見終わりました。2周目は手本を見ずに書きます。</p></div>`;
+  const parted = walks.some(w => w.label);
+  const buttons = walks.map((w, i) => walkLeft(t, w) === null
+    ? `<button class="start" data-walk="${i}">${parted ? `${esc(w.label)}を` : ""}スタート（${mmss(WALK_SECONDS)}）</button>`
+    : `<span class="walk-done">${esc(w.label)}は見終わりました</span>`).join("");
+  const desc = parted
+    ? "パートごとにスタートすると、そのパートの手本のコードが10分間だけ出ます。0:00 になると消えて、この課題ページに戻ります。各パート1回ずつ見られます。"
+    : "スタートすると、今日の課題の手本のコードが10分間だけ出ます。0:00 になると消えて、この課題ページに戻ります。見られるのは1回だけです。";
+  return `
     <div class="walk" id="walk">
-      <div><span class="k">ROUND 1</span><h2>1周目：手本のコードを10分見る</h2>
-      <p>スタートすると、今日の課題の手本のコードが10分間だけ出ます。0:00 になると消えて、この課題ページに戻ります。見られるのは1回だけです。</p></div>
-      <button class="start" id="walkStart">スタート（${mmss(WALK_SECONDS)}）</button>
+      <div><span class="k">ROUND 1</span><h2>1周目：手本のコードを${parted ? "パートごとに" : ""}10分見る</h2>
+      <p>${desc}</p></div>
+      <div class="walk-btns">${buttons}</div>
     </div>`;
-  return `<div class="walk over"><p>1周目の手本のコードは見終わりました。2周目は手本を見ずに書きます。</p></div>`;
 }
 
-function renderWalk(t, heroHtml) {
+function renderWalk(t, w, heroHtml) {
   const main = document.getElementById("main");
   if (observer) observer.disconnect();
-  main.innerHTML = heroHtml + `<div class="timer" role="timer"><span class="lbl">1周目のコード</span><b class="clock"></b><div class="track"><i></i></div></div><div class="cards" id="secs"></div>`;
+  main.innerHTML = heroHtml + `<div class="timer" role="timer"><span class="lbl">1周目のコード${w.label ? `（${esc(w.label)}）` : ""}</span><b class="clock"></b><div class="track"><i></i></div></div><div class="cards" id="secs"></div>`;
   const wrap = document.getElementById("secs"), holder = document.createElement("div");
-  holder.innerHTML = window.marked ? marked.parse(t.walkthrough, { gfm: true }) : `<div class="raw">${esc(t.walkthrough)}</div>`;
+  holder.innerHTML = window.marked ? marked.parse(w.text, { gfm: true }) : `<div class="raw">${esc(w.text)}</div>`;
   takeUntil(holder, ["H3"]).forEach(n => { if (n.nodeType === 1) { decorate(n, t); wrap.appendChild(n); } });
   while (holder.firstElementChild) {
     const h3 = holder.firstElementChild; h3.remove();
@@ -538,7 +552,7 @@ function renderWalk(t, heroHtml) {
   }
   const timer = main.querySelector(".timer"), clock = timer.querySelector(".clock"), bar = timer.querySelector(".track i");
   const tick = () => {
-    const left = walkLeft(t);
+    const left = walkLeft(t, w);
     if (left <= 0) { clearInterval(walkTimer); renderTask(t); window.scrollTo({ top: 0 }); return; }
     clock.textContent = mmss(left);
     bar.style.width = `${left / WALK_SECONDS * 100}%`;
@@ -556,14 +570,15 @@ function renderTask(t) {
   frag.innerHTML = window.marked ? marked.parse(t.body.replace(/^# .*\n/, ""), { gfm: true }) : `<div class="raw">${esc(t.body)}</div>`;
 
   let html = heroHTML(t, frag);
-  if (t.walkthrough && walkLeft(t) > 0) { renderWalk(t, html); return; }
+  const running = runningWalk(t);
+  if (running) { renderWalk(t, running, html); return; }
   main.innerHTML = html + walkCardHTML(t) + '<nav class="tabs" id="tabs"></nav><div id="secs"></div>';
-  const startBtn = document.getElementById("walkStart");
-  if (startBtn) startBtn.onclick = () => {
-    walkStarts[t.id] = Date.now();
-    store.set(walkKey(t), String(walkStarts[t.id]));
+  main.querySelectorAll("#walk .start").forEach(btn => btn.onclick = () => {
+    const key = walkKey(t, walksOf(t)[Number(btn.dataset.walk)]);
+    walkStarts[key] = Date.now();
+    store.set(key, String(walkStarts[key]));
     renderTask(t);
-  };
+  });
   const secs = document.getElementById("secs"), tabs = document.getElementById("tabs");
   const records = [];
   let i = 0;
