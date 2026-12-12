@@ -58,7 +58,7 @@
 - 記録ファイルは、`teacher_context.py` が示す「記録の作業場所」にだけ書く。読むときもそこを優先する。
 - ビルドや実行の生成物は、リポジトリの外（`$TMPDIR` など）に置く。
 - `plan/archive/`、`studyplan/`、`CLAUDE.local.md` は旧記録。現在の判断に使わない。
-- 先生役が作る PR（記録・仕組みの変更）は、タイトルの頭に `【Claude】` を付け、作ったらそのまま main へマージまで行う。学習者の指示を待たない。記録の PR は課題が終わったとき（daily-review の記録のあと）に作る。
+- 先生役が作る PR（記録・仕組みの変更）は、タイトルの頭に `【Claude】` を付け、`Claude` ラベルを付ける（`gh pr create --label Claude`）。作ったらそのまま main へマージまで行う。学習者の指示を待たない。記録の PR は課題が終わったとき（daily-review の記録のあと）に作る。
 - Claude Code は今のブランチの `.claude/` と `CLAUDE.md` を読む。仕組みの PR を main へマージしたら、続けて main を `patim/main` へマージする PR（タイトルの頭に `【Claude】`）を作ってマージし、どのブランチから始めても同じ仕組みで動くようにする。
 
 ## このファイルの保守
