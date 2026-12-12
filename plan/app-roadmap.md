@@ -81,7 +81,7 @@
 ### Phase 2：コーデ記録・画像・保存・集計
 | 状態 | ブランチ | 内容 | 主なトピック |
 |---|---|---|---|
-| 未着手 | `feature/item-persistence` | 服を JSON ファイルに保存し、起動時に復元する。失敗したときはアラートを出す | Codable、FileManager、`do`/`catch` |
+| 完了（2026-12-11） | `feature/item-persistence` | 服を JSON ファイルに保存し、起動時に復元する。失敗したときはアラートを出す | Codable、FileManager、`do`/`catch` |
 | 未着手 | `feature/outfit-model` | `Outfit` を作り、コーデの一覧画面（日付の新しい順）を作る。写真なし | Date、DateFormatter、`sorted` |
 | 未着手 | `feature/outfit-record` | コーデの記録画面で、着た服を一覧から複数選んで保存する | UITableView の複数選択、`Set` |
 | 未着手 | `feature/photo-picker` | 記録画面で写真を選び、プレビューする | PHPickerViewController、デリゲート |
