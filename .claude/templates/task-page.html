@@ -94,7 +94,8 @@ a { color: var(--accent-ink); }
 .legend i { display: inline-block; width: 14px; height: 6px; border-radius: 9px; margin-right: 6px; vertical-align: 2px; }
 
 /* ============ 課題 ============ */
-.main { min-width: 0; padding: 40px 56px 96px; max-width: 920px; }
+/* 画面を広げても左右の余白は同じ幅のまま、課題の欄が広がる */
+.main { min-width: 0; padding: 40px 56px 96px; }
 .when { margin: 0 0 4px; font: 700 14px var(--f-num); color: var(--muted); letter-spacing: .04em; }
 .hero h1 { font-size: 28px; line-height: 1.45; font-weight: 900; margin: 0; text-wrap: balance; }
 .facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 13px; }
@@ -128,6 +129,9 @@ section.sec { margin-top: 44px; }
 .card p { margin: 8px 0; }
 .card ul { padding-left: 1.2em; margin: 8px 0; }
 .card li { margin: 4px 0; }
+/* 条件の分類（#### の見出し） */
+.card h4 { margin: 16px 0 2px; font-size: 13px; font-weight: 700; color: var(--accent-ink); }
+.card-h + h4 { margin-top: 8px; }
 .card li::marker { color: var(--faint); }
 .card pre { background: var(--code-bg); color: var(--code-ink); border-radius: 12px; padding: 14px 16px; overflow-x: auto; margin: 12px 0; }
 .card pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 13px; line-height: 1.7; }
