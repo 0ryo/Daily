@@ -52,7 +52,8 @@ def load(path, today):
             walks.append({
                 "key": f"p{label[-1]}" if label else "",
                 "label": label,
-                "text": text,
+                # 節の先頭の「（課題ページが…10分だけ見せる…）」は先生役向けの説明なので、手本の画面に出さない
+                "text": re.sub(r"\A（[^\n]*）\n+", "", text),
                 # 手本を作り直したら、課題ページがもう一度10分見せられるように、手本ごとの印を付ける
                 "version": hashlib.sha1(text.encode("utf-8")).hexdigest()[:8],
             })

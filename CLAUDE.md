@@ -50,7 +50,7 @@
 ## 場所
 | 場所 | 内容 | 先生役の書き込み |
 |---|---|---|
-| `plan/` | 目標、短期目標（`short-term/`）、WearLog のロードマップ（`app-roadmap.md`）、rubric、checkpoints | `short-term/`、`goals.md` の項目を翌月へ移すこと、`app-roadmap.md` の進捗と状態の列だけ |
+| `plan/` | 目標、短期目標（`short-term/`）、WearLog のロードマップ（`app-roadmap.md`）、rubric、checkpoints、いつものルール（`rules.md`。保守のときだけ書く） | `short-term/`、`goals.md` の項目を翌月へ移すこと、`app-roadmap.md` の進捗と状態の列だけ |
 | `tasks/` `reviews/` `progress/` | 課題、レビュー結果、学習ログ、弱点 | する |
 | `.claude/` `CLAUDE.md` | 仕組み | 保守のときだけ |
 | 上にない場所すべて | 学習用コードの場所 | しない |
