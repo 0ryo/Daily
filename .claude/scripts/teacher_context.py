@@ -61,6 +61,11 @@ def main() -> None:
 
     print(f"ブランチ: {git('branch', '--show-current')}")
     print(f"HEAD: {git('rev-parse', 'HEAD')}（{git('log', '-1', '--format=%h %s')}）")
+    # Claude Code はスキル・フック・CLAUDE.md を今のブランチから読むので、main の仕組みと違えば知らせる
+    stale = git("diff", "--name-only", "HEAD", "origin/main", "--", ".claude", "CLAUDE.md", "plan/rules.md").splitlines()
+    if stale:
+        print(f"仕組みのずれ: 今のブランチの仕組みが origin/main と {len(stale)} ファイル違う。"
+              "CLAUDE.md の「場所」の節のとおり、main を patim/main へマージする PR を作ってマージする")
 
     status = git("status", "--porcelain", "--untracked-files=all")
     learner, records = [], []
