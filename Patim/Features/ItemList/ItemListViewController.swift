@@ -23,12 +23,22 @@ final class ItemListViewController: UIViewController {
     }
     
     override func viewWillAppear(_ animated: Bool) {
-        tableView.reloadData()
+        do {
+            try store.load()
+            tableView.reloadData()
+        } catch {
+            showErrorAlert(message: "データの読み込みに失敗しました。")
+        }
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = "アイテム一覧"
+        do {
+            try store.load()
+        } catch {
+            showErrorAlert(message: "データの読み込みに失敗しました。")
+        }
         let registerButton = UIBarButtonItem(image: UIImage(systemName: "plus.app"), style: .plain, target: self, action: #selector(didTapRegister))
         navigationItem.rightBarButtonItem = registerButton
        
@@ -82,10 +92,12 @@ extension ItemListViewController: UITableViewDataSource, UITableViewDelegate {
         let item = categorizedItem[indexPath.row]
         guard let index = store.clothes.firstIndex(of: item) else { return }
         
-        store.remove(index)
-        let indexPaths = [indexPath]
-        tableView.deleteRows(at: indexPaths, with: .automatic)
-        tableView.reloadData()
+        do {
+            try store.remove(index)
+            tableView.reloadData()
+        } catch {
+            showErrorAlert(message: "削除できませんでした")
+        }
     }
     
     func numberOfSections(in tableView: UITableView) -> Int {

@@ -25,7 +25,11 @@ class ItemDetailViewController: UIViewController {
             self?.updateLabels()
             
             guard let index = self?.index else { return }
-            self?.store.replace(at: index, with: editedItem)
+            do {
+                try self?.store.replace(at: index, with: editedItem)
+            } catch {
+                self?.showErrorAlert(message: "データの更新に失敗しました。")
+            }
         }
         
         
