@@ -17,7 +17,17 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         
         self.window = UIWindow(windowScene: windowScene)
         let store = ClothingStore()
-        self.window?.rootViewController = UINavigationController(rootViewController: ItemListViewController(store: store))
+        let outfitStore = OutfitStore()
+        
+        let itemListNavigationViewController = UINavigationController(rootViewController: ItemListViewController(store: store))
+        itemListNavigationViewController.tabBarItem = UITabBarItem(title: "服", image: UIImage(systemName: "list.bullet"), tag: 0)
+        let outfitListNavigationViewController = UINavigationController(rootViewController: OutfitListViewController(store: outfitStore))
+        outfitListNavigationViewController.tabBarItem = UITabBarItem(title: "コーデ", image: UIImage(systemName: "tshirt"), tag: 1)
+        
+        
+        let tabBarController = UITabBarController()
+        tabBarController.viewControllers = [itemListNavigationViewController, outfitListNavigationViewController]
+        self.window?.rootViewController = tabBarController
         self.window?.makeKeyAndVisible()
     }
     
