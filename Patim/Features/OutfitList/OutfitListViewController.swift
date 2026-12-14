@@ -9,8 +9,8 @@ import UIKit
 
 final class OutfitListViewController: UIViewController {
     
-    let store: OutfitStore
-    let cellIdentifier: String = "OutfitCell"
+    private let store: OutfitStore
+    private let cellIdentifier: String = "OutfitCell"
     
     @IBOutlet private weak var tableView: UITableView!
     
@@ -57,10 +57,10 @@ extension OutfitListViewController: UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let content = self.store.outfitsNewestFirst[indexPath.row]
+        let outfit = self.store.outfitsNewestFirst[indexPath.row]
         let cell = tableView.dequeueReusableCell(withIdentifier: cellIdentifier, for: indexPath)
         var config = cell.defaultContentConfiguration()
-        config.text = formatDate(content.date)
+        config.text = formatDate(outfit.date)
         cell.contentConfiguration = config
         return cell
     }
