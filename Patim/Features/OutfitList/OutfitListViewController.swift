@@ -7,12 +7,16 @@
 
 import UIKit
 
-class OutfitListViewController: UIViewController {
+final class OutfitListViewController: UIViewController {
     
     let store: OutfitStore
     let outfitCell: String = "OutfitCell"
     
     @IBOutlet private weak var tableView: UITableView!
+    
+    override func viewDidAppear(_ animated: Bool) {
+        tableView.reloadData()
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -21,6 +25,13 @@ class OutfitListViewController: UIViewController {
         
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: outfitCell)
         tableView.dataSource = self
+        let registerButton = UIBarButtonItem(image: UIImage(systemName: "plus.app"), style: .plain, target: self, action: #selector(didTapRegister))
+        navigationItem.rightBarButtonItem = registerButton
+    }
+    
+    @objc private func didTapRegister() {
+        let outfitRegisterViewController = OutfitRegisterViewController(store: store)
+        navigationController?.pushViewController(outfitRegisterViewController, animated: true)
     }
     
     init(store: OutfitStore) {
