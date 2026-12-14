@@ -10,7 +10,7 @@ import UIKit
 final class OutfitListViewController: UIViewController {
     
     let store: OutfitStore
-    let outfitCell: String = "OutfitCell"
+    let cellIdentifier: String = "OutfitCell"
     
     @IBOutlet private weak var tableView: UITableView!
     
@@ -23,7 +23,7 @@ final class OutfitListViewController: UIViewController {
 
         self.title = "コーディネート"
         
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: outfitCell)
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: cellIdentifier)
         tableView.dataSource = self
         let registerButton = UIBarButtonItem(image: UIImage(systemName: "plus.app"), style: .plain, target: self, action: #selector(didTapRegister))
         navigationItem.rightBarButtonItem = registerButton
@@ -58,7 +58,7 @@ extension OutfitListViewController: UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let content = self.store.outfitsNewestFirst[indexPath.row]
-        let cell = tableView.dequeueReusableCell(withIdentifier: outfitCell, for: indexPath)
+        let cell = tableView.dequeueReusableCell(withIdentifier: cellIdentifier, for: indexPath)
         var config = cell.defaultContentConfiguration()
         config.text = formatDate(content.date)
         cell.contentConfiguration = config

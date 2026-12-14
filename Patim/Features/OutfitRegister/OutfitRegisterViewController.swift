@@ -9,7 +9,7 @@ import UIKit
 
 final class OutfitRegisterViewController: UIViewController {
 
-    var store: OutfitStore
+    private var store: OutfitStore
     @IBAction private func registerButtonDidTap(_ sender: UIButton) {
         let date = Date()
         store.append(Outfit(date: date))

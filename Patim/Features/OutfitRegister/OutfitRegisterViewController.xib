@@ -18,9 +18,8 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="W8t-Qz-Fwl">
-                    <rect key="frame" x="159" y="409" width="75" height="35"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="W8t-Qz-Fwl">
+                    <rect key="frame" x="159" y="408.66666666666669" width="75" height="35"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="filled" title="Button"/>
                     <connections>
@@ -30,6 +29,10 @@
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="W8t-Qz-Fwl" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Edb-Xi-5RA"/>
+                <constraint firstItem="W8t-Qz-Fwl" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="uoi-Vh-O3F"/>
+            </constraints>
             <point key="canvasLocation" x="141" y="154"/>
         </view>
     </objects>
