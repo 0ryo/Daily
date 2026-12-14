@@ -7,7 +7,7 @@
 import Foundation
 
 final class OutfitStore {
-    private(set) var outfits: [Outfit] = []
+    private(set) var outfits: [Outfit] = initialOutfits
     
     var outfitsNewestFirst: [Outfit] {
         outfits.sorted { $0.date > $1.date }
