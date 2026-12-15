@@ -68,8 +68,9 @@ extension BookListViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let detailViewController = BookDetailViewController(book: displayedBooks[indexPath.row])
         navigationController?.pushViewController(detailViewController, animated: true)
+        guard let index = books.firstIndex(where: { $0.id == displayedBooks[indexPath.row].id }) else { return }
         detailViewController.favoriteOnChange = {
-            self.books[indexPath.row].isFavorite = $0
+            self.books[index].isFavorite = $0
         }
     }
 }
