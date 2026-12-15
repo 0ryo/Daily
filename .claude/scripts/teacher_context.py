@@ -14,8 +14,9 @@ import sys
 
 START = dt.date(2026, 10, 17)  # 第1週の初日（土）
 END = dt.date(2027, 3, 31)
-RECORD_DIRS = ("tasks/", "reviews/", "progress/", ".claude/", "plan/")
-RECORD_FILES = ("CLAUDE.md", "README.md")
+OPS = "Operation"  # 記録と運用ルールの場所
+RECORD_DIRS = (f"{OPS}/", ".claude/")
+RECORD_FILES = ("Other/README.md",)
 WEEKDAYS = "月火水木金土日"
 
 
@@ -51,18 +52,18 @@ def main() -> None:
     hours = 4.5 if today.weekday() >= 5 else 2.5
     print(f"今日: {today.isoformat()}（{WEEKDAYS[today.weekday()]}）")
     if START <= today <= END:
-        path = f"plan/short-term/week-{week:02d}.md"
+        path = f"{OPS}/plan/short-term/week-{week:02d}.md"
         note = "" if os.path.exists(path) else "（まだない。/week で作る）"
         print(f"計画上の週: 第{week}週 → 短期目標 {path}{note}")
     else:
         print("計画上の週: 計画期間（2026-10-17〜2027-03-31）の外")
     print(f"基準の学習時間: {hours}h（平日2.5h、土日4.5h）")
-    print(f"月: {today.month}月 → 中期目標 plan/goals.md の「{today.month}月」")
+    print(f"月: {today.month}月 → 中期目標 {OPS}/plan/goals.md の「{today.month}月」")
 
     print(f"ブランチ: {git('branch', '--show-current')}")
     print(f"HEAD: {git('rev-parse', 'HEAD')}（{git('log', '-1', '--format=%h %s')}）")
     # Claude Code はスキル・フック・CLAUDE.md を今のブランチから読むので、main の仕組みと違えば知らせる
-    stale = git("diff", "--name-only", "HEAD", "origin/main", "--", ".claude", "CLAUDE.md", "plan/rules.md").splitlines()
+    stale = git("diff", "--name-only", "HEAD", "origin/main", "--", ".claude", f"{OPS}/CLAUDE.md", f"{OPS}/plan/rules.md").splitlines()
     if stale:
         print(f"仕組みのずれ: 今のブランチの仕組みが origin/main と {len(stale)} ファイル違う。"
               "CLAUDE.md の「場所」の節のとおり、main を patim/main へマージする PR を作ってマージする")
@@ -84,14 +85,14 @@ def main() -> None:
     # 記録ファイルは学習者の作業ツリーに書かず、記録用の worktree にだけ書く
     records_root = records_worktree(today)
     if records_root:
-        print(f"記録の作業場所: {records_root}（tasks/・reviews/・progress/ はここで読み書きする）")
+        print(f"記録の作業場所: {records_root}（{OPS}/ の tasks/・reviews/・progress/ はここで読み書きする）")
     else:
         print("記録の作業場所: まだない。次で作る → git fetch origin && "
               f'git worktree add -b claude/{today:%m%d}-records "$TMPDIR/daily-{today:%m%d}-records" origin/main')
     base = records_root or root
 
     for directory in ("tasks", "reviews"):
-        full = os.path.join(base, directory)
+        full = os.path.join(base, OPS, directory)
         files = sorted(
             f for f in os.listdir(full) if f.endswith(".md")
         ) if os.path.isdir(full) else []
@@ -104,7 +105,7 @@ def main() -> None:
                     if match:
                         state = match.group(1)
                         break
-            print(f"  {directory}/{name}" + (f"（状態: {state}）" if state else ""))
+            print(f"  {OPS}/{directory}/{name}" + (f"（状態: {state}）" if state else ""))
 
 
 if __name__ == "__main__":

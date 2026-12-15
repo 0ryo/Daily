@@ -6,7 +6,7 @@ tasks/YYYY-MM-DD.md を読み、.claude/templates/task-page.html に埋め込ん
 
 使い方:
   python3 .claude/scripts/task_page.py                 # tasks/ のすべての課題
-  python3 .claude/scripts/task_page.py tasks/2026-11-10.md   # 指定した課題だけ
+  python3 .claude/scripts/task_page.py Operation/tasks/2026-11-10.md   # 指定した課題だけ
   オプション: --root 記録の作業場所（既定はこのリポジトリ） --out 出力先 --today YYYY-MM-DD
   python3 .claude/scripts/task_page.py --serve         # 出力先のフォルダを http://127.0.0.1:8765/ で配る
 
@@ -90,7 +90,7 @@ def main():
         serve(Path(args.out).parent)
         return
 
-    paths = [Path(f) for f in args.files] or sorted((Path(args.root) / "tasks").glob("*.md"))
+    paths = [Path(f) for f in args.files] or sorted((Path(args.root) / "Operation" / "tasks").glob("*.md"))
     tasks = sorted(filter(None, (load(p, args.today) for p in paths)), key=lambda t: t["start"])
     if not tasks:
         sys.exit("課題ファイルが見つかりませんでした。")
