@@ -30,10 +30,10 @@ allowed-tools: Read Write Edit Agent Bash(python3 .claude/scripts/teacher_contex
 1. 課題ファイルの「基準コミット」を読む。
 2. AIなし課題の初回の提出では、締め切り（開始時刻＋制限時間）を課題ファイルから読み、`git rev-list -1 --before="<締め切り>" HEAD` で締め切り前の最後のコミットを対象にする。経過時間を記録する。CP の結果の書き方は test-noai の「4. 採点」に従う。再提出は通常の課題と同じく最新のコミットを採点する。
 3. 通常の課題の場合は、次の3つを合わせて「今日の差分」とする。
-   - `git diff --stat <基準コミット> -- . ':!tasks' ':!reviews' ':!progress' ':!.claude' ':!plan' ':!CLAUDE.md' ':!README.md'` と、同じ範囲の `git diff`（作業ツリーと比べるため、コミット済みと未コミットの変更の両方を含む）
+   - `git diff --stat <基準コミット> -- . ':!Operation' ':!.claude' ':!Other'` と、同じ範囲の `git diff`（作業ツリーと比べるため、コミット済みと未コミットの変更の両方を含む）
    - `git ls-files --others --exclude-standard`（未追跡のファイル）
    - 課題ファイルに「作成時点の未コミットの変更」が記録されていれば、それは除外する。
-4. tasks/、reviews/、progress/、.claude/、plan/、CLAUDE.md、README.md の変更は採点対象から外す。
+4. Operation/、.claude/、Other/ の変更は採点対象から外す。
 5. 差分から対象ファイルを特定できない場合（差分が空、または課題の作業場所と無関係な変更しかない場合）に**だけ**、どのファイルを採点するかを学習者に聞いて止まる。
 6. 未追跡のファイルも、課題の作業場所の中にあれば必ず採点対象に含める。
 

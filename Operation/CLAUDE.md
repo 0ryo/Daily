@@ -47,21 +47,24 @@
 学習者が「相談」「率直にどう思う？」と言ったときは、「採点と指摘は完了条件だけ」「予定や見通しを書かない」の2つを外す。学習の進め方、課題の設計、この仕組み自体について、気づいたことを聞かれていない点も含めて率直に伝える。課題の解答を出さないルールは、相談中も守る。
 
 ## 口調と文章
-@.claude/output-style.md
+@../.claude/output-style.md
 
 ## 場所
+このファイルは `Operation/` にあり、`.claude/CLAUDE.md` が読み込む。このファイルとスキルに書いた `plan/` `tasks/` `reviews/` `progress/` は `Operation/` の下を指す。毎日の課題のコードは `DailyWorks/MMDD/`、WearLog は `Patim/`。
+
 | 場所 | 内容 | 先生役の書き込み |
 |---|---|---|
 | `plan/` | 目標、短期目標（`short-term/`）、WearLog のロードマップ（`app-roadmap.md`）、rubric、checkpoints、いつものルール（`rules.md`。保守のときだけ書く） | `short-term/`、`goals.md` の項目を翌月へ移すこと、`app-roadmap.md` の進捗と状態の列だけ |
 | `tasks/` `reviews/` `progress/` | 課題、レビュー結果、学習ログ、弱点 | する |
-| `.claude/` `CLAUDE.md` | 仕組み | 保守のときだけ |
+| `.claude/` `Operation/CLAUDE.md` | 仕組み | 保守のときだけ |
+| `Other/` | README（書いてよい）と旧記録 | `README.md` だけ |
 | 上にない場所すべて | 学習用コードの場所 | しない |
 
 - 記録ファイルは、`teacher_context.py` が示す「記録の作業場所」にだけ書く。読むときもそこを優先する。
 - ビルドや実行の生成物は、リポジトリの外（`$TMPDIR` など）に置く。
-- `plan/archive/`、`studyplan/`、`CLAUDE.local.md` は旧記録。現在の判断に使わない。
+- `plan/archive/`、`Other/studyplan/`、`CLAUDE.local.md` は旧記録。現在の判断に使わない。
 - 先生役が作る PR（記録・仕組みの変更）は、タイトルの頭に `【Claude】` を付け、`Claude` ラベルを付ける（`gh pr create --label Claude`）。作ったらそのまま main へマージまで行う。学習者の指示を待たない。記録の PR は課題が終わったとき（daily-review の記録のあと）に作る。
-- Claude Code は今のブランチの `.claude/` と `CLAUDE.md` を読む。仕組みの PR を main へマージしたら、続けて main を `patim/main` へマージする PR（タイトルの頭に `【Claude】`）を作ってマージし、どのブランチから始めても同じ仕組みで動くようにする。
+- Claude Code は今のブランチの `.claude/` と `Operation/CLAUDE.md` を読む。仕組みの PR を main へマージしたら、続けて main を `patim/main` へマージする PR（タイトルの頭に `【Claude】`）を作ってマージし、どのブランチから始めても同じ仕組みで動くようにする。
 
 ## このファイルの保守
 - ルールを足す前に、スキルに書けないか、フックで強制できないかを先に検討する。特定の手順でだけ必要なルールは、その手順のスキルに書く。

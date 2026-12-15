@@ -2,7 +2,7 @@
 """PreToolUse フック: 学習用コードの場所への書き込みをブロックする。
 
 先生役（Claude Code）が書いてよいのは ALLOWED_DIRS と ALLOWED_FILES だけ。
-リポジトリ内のそれ以外（MMDD/、*.playground/、CPn/、apps/、.github/ など）は
+リポジトリ内のそれ以外（DailyWorks/、Patim/、.github/ など）は
 学習者のコードとして扱い、Write・Edit・NotebookEdit と、Bash による書き込みを止める。
 リポジトリの外（スクラッチ領域など）への書き込みは対象外。
 
@@ -14,8 +14,8 @@ import re
 import shlex
 import sys
 
-ALLOWED_DIRS = {"tasks", "reviews", "progress", ".claude", "plan"}
-ALLOWED_FILES = {"CLAUDE.md", "README.md"}
+ALLOWED_DIRS = {"Operation", ".claude"}
+ALLOWED_FILES = {os.path.join("Other", "README.md")}
 
 # 作業ツリーの学習者の変更を消したり退避したりする git 操作
 BLOCKED_GIT = [
@@ -39,7 +39,7 @@ def block(reason: str) -> None:
     sys.stderr.write(
         "学習用コードの場所への書き込みはブロックされています（先生役はコードを書かない・直さない）。\n"
         f"理由: {reason}\n"
-        "書いてよい場所: tasks/ reviews/ progress/ .claude/ plan/ CLAUDE.md README.md\n"
+        "書いてよい場所: Operation/ .claude/ Other/README.md\n"
     )
     sys.exit(2)
 
