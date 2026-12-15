@@ -14,7 +14,7 @@ import re
 import shlex
 import sys
 
-ALLOWED_DIRS = {"Operation", ".claude"}
+ALLOWED_DIRS = {"Operation", ".claude", "DailyWorks"}
 ALLOWED_FILES = {os.path.join("Other", "README.md")}
 
 # 作業ツリーの学習者の変更を消したり退避したりする git 操作
