@@ -29,7 +29,7 @@
                     <buttonConfiguration key="configuration" style="filled" title="登録"/>
                 </button>
                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Fgb-ph-hA7">
-                    <rect key="frame" x="0.0" y="183" width="393" height="601"/>
+                    <rect key="frame" x="15" y="183" width="363" height="601"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                 </tableView>
             </subviews>
@@ -41,8 +41,8 @@
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Fgb-ph-hA7" secondAttribute="bottom" id="34I-fM-Mej"/>
                 <constraint firstItem="UAX-kC-7gB" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="15" id="8Fs-Zd-ZlU"/>
                 <constraint firstItem="Fgb-ph-hA7" firstAttribute="top" secondItem="ecf-wp-nF4" secondAttribute="bottom" constant="15" id="9wy-OH-SmP"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Fgb-ph-hA7" secondAttribute="trailing" id="Hri-Oh-9I8"/>
-                <constraint firstItem="Fgb-ph-hA7" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="JRx-IX-X4r"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Fgb-ph-hA7" secondAttribute="trailing" constant="15" id="Hri-Oh-9I8"/>
+                <constraint firstItem="Fgb-ph-hA7" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="15" id="JRx-IX-X4r"/>
                 <constraint firstItem="ecf-wp-nF4" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="15" id="c9o-4l-IwL"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="UAX-kC-7gB" secondAttribute="trailing" constant="15" id="he8-Xz-V0G"/>
             </constraints>

@@ -8,7 +8,8 @@
 import UIKit
 
 final class OutfitRegisterViewController: UIViewController {
-    private var store: OutfitStore
+    private var clothingStore: ClothingStore
+    private var outfitStore: OutfitStore
     
     @IBOutlet private weak var selectedTopsLabel: UILabel!
     @IBOutlet private weak var selectedPantsLabel: UILabel!
@@ -16,7 +17,28 @@ final class OutfitRegisterViewController: UIViewController {
     @IBOutlet private weak var selectedOtherLabel: UILabel!
     
     @IBAction private func topsSelectButtonDidTap(_ sender: UIButton) {
-        let outfitSelectViewController = OutfitSelectViewController(category: .tops, store: store)
+        let outfitSelectViewController = OutfitSelectViewController(category: .tops, clothingStore: clothingStore, outfitStore: outfitStore)
+        if let sheet = outfitSelectViewController.sheetPresentationController {
+            sheet.detents = [.medium()]
+        }
+        present(outfitSelectViewController, animated: true)
+    }
+    @IBAction private func pantsSelectButtonDidTap(_ sender: UIButton) {
+        let outfitSelectViewController = OutfitSelectViewController(category: .pants, clothingStore: clothingStore, outfitStore: outfitStore)
+        if let sheet = outfitSelectViewController.sheetPresentationController {
+            sheet.detents = [.medium()]
+        }
+        present(outfitSelectViewController, animated: true)
+    }
+    @IBAction private func outerSelectButtonDidTap(_ sender: UIButton) {
+        let outfitSelectViewController = OutfitSelectViewController(category: .outer, clothingStore: clothingStore, outfitStore: outfitStore)
+        if let sheet = outfitSelectViewController.sheetPresentationController {
+            sheet.detents = [.medium()]
+        }
+        present(outfitSelectViewController, animated: true)
+    }
+    @IBAction private func otherSelectButtonDidTap(_ sender: UIButton) {
+        let outfitSelectViewController = OutfitSelectViewController(category: .other, clothingStore: clothingStore, outfitStore: outfitStore)
         if let sheet = outfitSelectViewController.sheetPresentationController {
             sheet.detents = [.medium()]
         }
@@ -25,7 +47,7 @@ final class OutfitRegisterViewController: UIViewController {
     
     @IBAction private func registerButtonDidTap(_ sender: UIButton) {
         let date = Date()
-        store.append(Outfit(date: date))
+        outfitStore.append(Outfit(date: date))
         print("登録しました！")
         self.navigationController?.popViewController(animated: true)
     }
@@ -34,8 +56,9 @@ final class OutfitRegisterViewController: UIViewController {
         super.viewDidLoad()
     }
     
-    init(store: OutfitStore) {
-        self.store = store
+    init(clothingStore: ClothingStore, outfitStore: OutfitStore) {
+        self.clothingStore = clothingStore
+        self.outfitStore = outfitStore
         super.init(nibName: nil, bundle: nil)
     }
     

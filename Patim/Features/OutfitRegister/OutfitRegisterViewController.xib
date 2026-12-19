@@ -105,6 +105,9 @@
                     <buttonConfiguration key="configuration" style="filled" title="選択">
                         <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="12"/>
                     </buttonConfiguration>
+                    <connections>
+                        <action selector="pantsSelectButtonDidTap:" destination="-1" eventType="touchUpInside" id="yRN-EY-vmU"/>
+                    </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8um-wE-yy6">
                     <rect key="frame" x="327" y="298" width="52" height="24"/>
@@ -113,6 +116,9 @@
                     <buttonConfiguration key="configuration" style="filled" title="選択">
                         <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="12"/>
                     </buttonConfiguration>
+                    <connections>
+                        <action selector="outerSelectButtonDidTap:" destination="-1" eventType="touchUpInside" id="y5p-Yp-1ha"/>
+                    </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="M3H-D7-Xfo">
                     <rect key="frame" x="327" y="367" width="52" height="24"/>
@@ -121,6 +127,9 @@
                     <buttonConfiguration key="configuration" style="filled" title="選択">
                         <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="12"/>
                     </buttonConfiguration>
+                    <connections>
+                        <action selector="otherSelectButtonDidTap:" destination="-1" eventType="touchUpInside" id="0qa-Nj-ikt"/>
+                    </connections>
                 </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>

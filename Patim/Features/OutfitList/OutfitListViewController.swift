@@ -9,7 +9,8 @@ import UIKit
 
 final class OutfitListViewController: UIViewController {
     
-    private let store: OutfitStore
+    private let clothingStore: ClothingStore
+    private let outfitStore: OutfitStore
     private let cellIdentifier: String = "OutfitCell"
     
     @IBOutlet private weak var tableView: UITableView!
@@ -30,12 +31,13 @@ final class OutfitListViewController: UIViewController {
     }
     
     @objc private func didTapRegister() {
-        let outfitRegisterViewController = OutfitRegisterViewController(store: store)
+        let outfitRegisterViewController = OutfitRegisterViewController(clothingStore: clothingStore, outfitStore: outfitStore)
         navigationController?.pushViewController(outfitRegisterViewController, animated: true)
     }
     
-    init(store: OutfitStore) {
-        self.store = store
+    init(clothingStore: ClothingStore, outfitStore: OutfitStore) {
+        self.clothingStore = clothingStore
+        self.outfitStore = outfitStore
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -53,11 +55,11 @@ final class OutfitListViewController: UIViewController {
 
 extension OutfitListViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return self.store.outfits.count
+        return self.outfitStore.outfits.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let outfit = self.store.outfitsNewestFirst[indexPath.row]
+        let outfit = self.outfitStore.outfitsNewestFirst[indexPath.row]
         let cell = tableView.dequeueReusableCell(withIdentifier: cellIdentifier, for: indexPath)
         var config = cell.defaultContentConfiguration()
         config.text = formatDate(outfit.date)
