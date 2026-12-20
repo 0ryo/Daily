@@ -71,7 +71,7 @@ final class OutfitRegisterViewController: UIViewController {
     
     @IBAction private func registerButtonDidTap(_ sender: UIButton) {
         let date = Date()
-        outfitStore.append(Outfit(date: date))
+        outfitStore.append(Outfit(date: date, tops: self.selectedTops, pants: self.selectedPants, outer: self.selectedOuter, other: self.selectedOther))
         print("登録しました！")
         self.navigationController?.popViewController(animated: true)
     }
