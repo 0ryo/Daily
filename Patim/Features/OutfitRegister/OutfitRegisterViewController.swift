@@ -16,31 +16,55 @@ final class OutfitRegisterViewController: UIViewController {
     @IBOutlet private weak var selectedOuterLabel: UILabel!
     @IBOutlet private weak var selectedOtherLabel: UILabel!
     
+    private var selectedTops: ClothingItem? = nil
+    private var selectedPants: ClothingItem? = nil
+    private var selectedOuter: ClothingItem? = nil
+    private var selectedOther: ClothingItem? = nil
+    
     @IBAction private func topsSelectButtonDidTap(_ sender: UIButton) {
         let outfitSelectViewController = OutfitSelectViewController(category: .tops, clothingStore: clothingStore, outfitStore: outfitStore)
         if let sheet = outfitSelectViewController.sheetPresentationController {
             sheet.detents = [.medium()]
         }
+        outfitSelectViewController.onSelected = { [weak self] selectedItem in
+            self?.selectedTops = selectedItem
+            self?.selectedTopsLabel.text = (self?.selectedTops?.name ?? "選択されていません")
+        }
         present(outfitSelectViewController, animated: true)
     }
+    
     @IBAction private func pantsSelectButtonDidTap(_ sender: UIButton) {
         let outfitSelectViewController = OutfitSelectViewController(category: .pants, clothingStore: clothingStore, outfitStore: outfitStore)
         if let sheet = outfitSelectViewController.sheetPresentationController {
             sheet.detents = [.medium()]
         }
+        outfitSelectViewController.onSelected = { [weak self] selectedItem in
+            self?.selectedPants = selectedItem
+            self?.selectedPantsLabel.text = (self?.selectedPants?.name ?? "選択されていません")
+        }
         present(outfitSelectViewController, animated: true)
     }
+    
     @IBAction private func outerSelectButtonDidTap(_ sender: UIButton) {
         let outfitSelectViewController = OutfitSelectViewController(category: .outer, clothingStore: clothingStore, outfitStore: outfitStore)
         if let sheet = outfitSelectViewController.sheetPresentationController {
             sheet.detents = [.medium()]
         }
+        outfitSelectViewController.onSelected = { [weak self] selectedItem in
+            self?.selectedOuter = selectedItem
+            self?.selectedOuterLabel.text = (self?.selectedOuter?.name ?? "選択されていません")
+        }
         present(outfitSelectViewController, animated: true)
     }
+    
     @IBAction private func otherSelectButtonDidTap(_ sender: UIButton) {
         let outfitSelectViewController = OutfitSelectViewController(category: .other, clothingStore: clothingStore, outfitStore: outfitStore)
         if let sheet = outfitSelectViewController.sheetPresentationController {
             sheet.detents = [.medium()]
+        }
+        outfitSelectViewController.onSelected = { [weak self] selectedItem in
+            self?.selectedOther = selectedItem
+            self?.selectedOtherLabel.text = (self?.selectedOther?.name ?? "選択されていません")
         }
         present(outfitSelectViewController, animated: true)
     }

@@ -15,6 +15,8 @@ class OutfitSelectViewController: UIViewController {
     private var clothingStore: ClothingStore
     private var outfitStore: OutfitStore
     
+    var onSelected: ((ClothingItem) -> Void)?
+    
     @IBOutlet private weak var tableView: UITableView!
     @IBAction private func cancelButtonDidTap(_ sender: UIButton) {
         self.dismiss(animated: true)
@@ -25,6 +27,7 @@ class OutfitSelectViewController: UIViewController {
         
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: reuseIdentifier)
         tableView.dataSource = self
+        tableView.delegate = self
     }
     
     init(category: ClothingCategory, clothingStore: ClothingStore, outfitStore: OutfitStore) {
@@ -57,6 +60,7 @@ extension OutfitSelectViewController: UITableViewDataSource, UITableViewDelegate
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let selectedCloth = clothes[indexPath.row]
         // ここでOutfitRegisterに伝えたい
+        onSelected?(selectedCloth)
         self.dismiss(animated: true)
     }
 }
