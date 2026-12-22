@@ -10,6 +10,10 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="OutfitRegisterViewController" customModule="Patim" customModuleProvider="target">
             <connections>
+                <outlet property="selectedOtherLabel" destination="HHp-Vg-RxQ" id="acx-0u-Gzu"/>
+                <outlet property="selectedOuterLabel" destination="OSn-jI-eVv" id="Rfr-uG-Jnz"/>
+                <outlet property="selectedPantsLabel" destination="MLT-2H-SzZ" id="LaW-ac-T7s"/>
+                <outlet property="selectedTopsLabel" destination="Ypr-Ac-46g" id="Nvn-Jt-6lG"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -19,21 +23,157 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="W8t-Qz-Fwl">
-                    <rect key="frame" x="159" y="408.66666666666669" width="75" height="35"/>
+                    <rect key="frame" x="168.66666666666666" y="549" width="56" height="35"/>
                     <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="filled" title="Button"/>
+                    <buttonConfiguration key="configuration" style="filled" title="登録"/>
                     <connections>
                         <action selector="registerButtonDidTap:" destination="-1" eventType="touchUpInside" id="5aM-lZ-H9j"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="トップス" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sNk-sc-IVv">
+                    <rect key="frame" x="16" y="142" width="64" height="21"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="パンツ" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AJA-Ro-GPF">
+                    <rect key="frame" x="16" y="213" width="48" height="21"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="アウター" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KPm-ad-Z3C">
+                    <rect key="frame" x="16" y="284" width="64" height="21"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="その他" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zpc-TF-hBt">
+                    <rect key="frame" x="16" y="355" width="48" height="21"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="選択されていません" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ypr-Ac-46g">
+                    <rect key="frame" x="114" y="142" width="210" height="21"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="210" id="UFz-ff-rRX"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="選択されていません" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MLT-2H-SzZ">
+                    <rect key="frame" x="114" y="213" width="210" height="21"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="210" id="K6y-Wk-up2"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="選択されていません" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OSn-jI-eVv">
+                    <rect key="frame" x="114" y="284" width="210" height="21"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="210" id="zWS-Tv-KEg"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="選択されていません" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HHp-Vg-RxQ">
+                    <rect key="frame" x="114" y="355" width="210" height="21"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="210" id="W2Y-Ve-dQM"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dfm-0e-Oqt">
+                    <rect key="frame" x="327" y="139" width="52" height="28"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="52" id="Yf5-6R-dPi"/>
+                    </constraints>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="filled" title="選択">
+                        <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="12"/>
+                    </buttonConfiguration>
+                    <connections>
+                        <action selector="topsSelectButtonDidTap:" destination="-1" eventType="touchUpInside" id="vFT-mE-1MD"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RS5-ge-baN">
+                    <rect key="frame" x="327" y="212" width="52" height="28"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="52" id="fgV-Gn-xIb"/>
+                    </constraints>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="filled" title="選択">
+                        <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="12"/>
+                    </buttonConfiguration>
+                    <connections>
+                        <action selector="pantsSelectButtonDidTap:" destination="-1" eventType="touchUpInside" id="yRN-EY-vmU"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8um-wE-yy6">
+                    <rect key="frame" x="327" y="282" width="52" height="28"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="52" id="WIn-nb-pQO"/>
+                    </constraints>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="filled" title="選択">
+                        <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="12"/>
+                    </buttonConfiguration>
+                    <connections>
+                        <action selector="outerSelectButtonDidTap:" destination="-1" eventType="touchUpInside" id="y5p-Yp-1ha"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="M3H-D7-Xfo">
+                    <rect key="frame" x="327" y="353" width="52" height="28"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="52" id="3aN-zi-OAa"/>
+                    </constraints>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="filled" title="選択">
+                        <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="12"/>
+                    </buttonConfiguration>
+                    <connections>
+                        <action selector="otherSelectButtonDidTap:" destination="-1" eventType="touchUpInside" id="0qa-Nj-ikt"/>
                     </connections>
                 </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="W8t-Qz-Fwl" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Edb-Xi-5RA"/>
-                <constraint firstItem="W8t-Qz-Fwl" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="uoi-Vh-O3F"/>
+                <constraint firstItem="HHp-Vg-RxQ" firstAttribute="top" secondItem="OSn-jI-eVv" secondAttribute="bottom" constant="50" id="AAr-4Q-gzW"/>
+                <constraint firstItem="KPm-ad-Z3C" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="AFl-tR-UFx"/>
+                <constraint firstItem="Ypr-Ac-46g" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="24" id="Bnj-bd-0d1"/>
+                <constraint firstItem="OSn-jI-eVv" firstAttribute="leading" secondItem="KPm-ad-Z3C" secondAttribute="trailing" constant="34" id="Cij-m8-9gd"/>
+                <constraint firstItem="Zpc-TF-hBt" firstAttribute="top" secondItem="KPm-ad-Z3C" secondAttribute="bottom" constant="50" id="DFf-u9-fPm"/>
+                <constraint firstItem="HHp-Vg-RxQ" firstAttribute="leading" secondItem="Zpc-TF-hBt" secondAttribute="trailing" constant="50" id="DKk-8M-Mrs"/>
+                <constraint firstItem="OSn-jI-eVv" firstAttribute="top" secondItem="MLT-2H-SzZ" secondAttribute="bottom" constant="50" id="EXD-A2-VVr"/>
+                <constraint firstItem="RS5-ge-baN" firstAttribute="top" secondItem="dfm-0e-Oqt" secondAttribute="bottom" constant="45" id="Fwg-OJ-Xtf"/>
+                <constraint firstItem="sNk-sc-IVv" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="24" id="JjG-jg-pdD"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="M3H-D7-Xfo" secondAttribute="trailing" constant="14" id="JlQ-2o-Dr3"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="dfm-0e-Oqt" secondAttribute="trailing" constant="14" id="SIv-pG-z72"/>
+                <constraint firstItem="dfm-0e-Oqt" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="21" id="Wxl-Jf-avj"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="W8t-Qz-Fwl" secondAttribute="bottom" constant="200" id="Y2s-bj-dQU"/>
+                <constraint firstItem="KPm-ad-Z3C" firstAttribute="top" secondItem="AJA-Ro-GPF" secondAttribute="bottom" constant="50" id="aIy-s7-DZN"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="RS5-ge-baN" secondAttribute="trailing" constant="14" id="biy-kx-Ms9"/>
+                <constraint firstItem="Zpc-TF-hBt" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="cfA-KV-7yt"/>
+                <constraint firstItem="MLT-2H-SzZ" firstAttribute="top" secondItem="Ypr-Ac-46g" secondAttribute="bottom" constant="50" id="dT5-zX-WC9"/>
+                <constraint firstItem="AJA-Ro-GPF" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="dkp-4T-y24"/>
+                <constraint firstItem="Ypr-Ac-46g" firstAttribute="leading" secondItem="sNk-sc-IVv" secondAttribute="trailing" constant="34" id="gRB-Ka-hr3"/>
+                <constraint firstItem="M3H-D7-Xfo" firstAttribute="top" secondItem="8um-wE-yy6" secondAttribute="bottom" constant="43" id="hwA-vP-fYm"/>
+                <constraint firstItem="MLT-2H-SzZ" firstAttribute="leading" secondItem="AJA-Ro-GPF" secondAttribute="trailing" constant="50" id="jM2-gT-JNo"/>
+                <constraint firstItem="AJA-Ro-GPF" firstAttribute="top" secondItem="sNk-sc-IVv" secondAttribute="bottom" constant="50" id="jzA-xv-5Np"/>
+                <constraint firstItem="W8t-Qz-Fwl" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="nNS-7Q-hPc"/>
+                <constraint firstItem="8um-wE-yy6" firstAttribute="top" secondItem="RS5-ge-baN" secondAttribute="bottom" constant="42" id="r6N-CX-dB7"/>
+                <constraint firstItem="sNk-sc-IVv" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="zAV-hp-bXY"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="8um-wE-yy6" secondAttribute="trailing" constant="14" id="zbH-05-bRN"/>
             </constraints>
-            <point key="canvasLocation" x="141" y="154"/>
+            <point key="canvasLocation" x="139.69465648854961" y="153.52112676056339"/>
         </view>
     </objects>
     <resources>

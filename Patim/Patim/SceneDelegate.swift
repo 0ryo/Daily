@@ -16,12 +16,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         
         self.window = UIWindow(windowScene: windowScene)
-        let store = ClothingStore()
+        let clothingStore = ClothingStore()
         let outfitStore = OutfitStore()
         
-        let itemListNavigationViewController = UINavigationController(rootViewController: ItemListViewController(store: store))
+        let itemListNavigationViewController = UINavigationController(rootViewController: ItemListViewController(store: clothingStore))
         itemListNavigationViewController.tabBarItem = UITabBarItem(title: "服", image: UIImage(systemName: "list.bullet"), tag: 0)
-        let outfitListNavigationViewController = UINavigationController(rootViewController: OutfitListViewController(store: outfitStore))
+        let outfitListNavigationViewController = UINavigationController(rootViewController: OutfitListViewController(clothingStore: clothingStore, outfitStore: outfitStore))
         outfitListNavigationViewController.tabBarItem = UITabBarItem(title: "コーデ", image: UIImage(systemName: "tshirt"), tag: 1)
         
         

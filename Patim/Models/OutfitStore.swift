@@ -19,7 +19,7 @@ final class OutfitStore {
         DateComponents(year: 2026, month: 12, day: 11),
     ]
     .compactMap { Calendar.current.date(from: $0) }
-    .map{ Outfit(date: $0) }
+    .map{ Outfit(date: $0, tops: nil, pants: nil, outer: nil, other: nil) }
     
     func append(_ outfit: Outfit) {
         outfits.append(outfit)
