@@ -71,7 +71,15 @@ final class OutfitRegisterViewController: UIViewController {
     
     @IBAction private func registerButtonDidTap(_ sender: UIButton) {
         let date = Date()
-        outfitStore.append(Outfit(date: date, tops: self.selectedTops, pants: self.selectedPants, outer: self.selectedOuter, other: self.selectedOther))
+        guard let tops = self.selectedTops else {
+            showAlert("トップス")
+            return
+        }
+        guard let pants = self.selectedPants else {
+            showAlert("パンツ")
+            return
+        }
+        outfitStore.append(Outfit(date: date, tops: tops, pants: pants, outer: self.selectedOuter, other: self.selectedOther))
         print("登録しました！")
         self.navigationController?.popViewController(animated: true)
     }
@@ -88,5 +96,14 @@ final class OutfitRegisterViewController: UIViewController {
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+}
+
+extension OutfitRegisterViewController {
+    private func showAlert(_ item: String) {
+        let alert = UIAlertController(title: "登録できませんでした", message: "\(item)を登録する必要があります。", preferredStyle: .alert)
+        let ok = UIAlertAction(title: "OK", style: .default)
+        alert.addAction(ok)
+        self.present(alert, animated: true, completion: nil)
     }
 }
