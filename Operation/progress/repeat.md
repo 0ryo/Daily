@@ -9,9 +9,9 @@ daily-task が、今日の機能で自然に使える書き方を1〜2つ選ん�
 | `UIButton` のメニュー（`UIMenu`・`UIAction`）で選ぶ | 2026-11-22 | 2026-11-22 |
 | `UISwitch` でオン・オフを受け取る | 2026-11-22 | 2026-11-22 |
 | デリゲート（protocol）で別の画面から値を返す | 2026-11-22 | 2026-11-22 |
-| `UITableViewDelegate` で行のタップを受け取る | 2026-11-30 | 2026-11-30 |
+| `UITableViewDelegate` で行のタップを受け取る | 2026-11-30 | 2026-12-22 |
 | `pushViewController` で画面を開き、`init` で値を渡す | 2026-11-30 | 2026-12-12 |
-| クロージャで別の画面から値を返し、`[weak self]` を付ける | 2026-12-02 | 2026-12-02 |
+| クロージャで別の画面から値を返し、`[weak self]` を付ける | 2026-12-02 | 2026-12-22 |
 | `UITableView` の1行の更新・スワイプで削除 | 2026-12-02 | 2026-12-02 |
 | `UITableView` のセクションと `IndexPath` の `section`・`row` | 2026-12-06 | 2026-12-06 |
 | `CaseIterable` の `allCases` | 2026-12-06 | 2026-12-06 |
@@ -25,3 +25,6 @@ daily-task が、今日の機能で自然に使える書き方を1〜2つ選ん�
 | `DateFormatter` の `dateFormat`・`locale` | 2026-12-12 | 2026-12-12 |
 | `sorted(by:)` で並べ替えた配列を返すプロパティ | 2026-12-12 | 2026-12-12 |
 | `UITabBarController` と `tabBarItem` | 2026-12-12 | 2026-12-12 |
+| `sheetPresentationController` の `detents` でハーフモーダルを出す | 2026-12-17 | 2026-12-22 |
+| `UIListContentConfiguration` の `secondaryText` で行の2行目を出す | 2026-12-17 | 2026-12-22 |
+| オプショナルの配列を `compactMap` で取り出し、`joined(separator:)` でつなぐ | 2026-12-17 | 2026-12-22 |
