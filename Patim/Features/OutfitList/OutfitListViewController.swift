@@ -63,6 +63,12 @@ extension OutfitListViewController: UITableViewDataSource {
         let cell = tableView.dequeueReusableCell(withIdentifier: cellIdentifier, for: indexPath)
         var config = cell.defaultContentConfiguration()
         config.text = formatDate(outfit.date)
+        
+        let outfits = [outfit.tops, outfit.pants, outfit.outer, outfit.other]
+            .compactMap{ $0?.name }
+            .joined(separator: "・")
+        
+        config.secondaryText = "\(outfits)"
         cell.contentConfiguration = config
         return cell
     }
