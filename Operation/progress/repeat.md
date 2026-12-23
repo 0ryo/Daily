@@ -25,6 +25,8 @@ daily-task が、今日の機能で自然に使える書き方を1〜2つ選ん�
 | `DateFormatter` の `dateFormat`・`locale` | 2026-12-12 | 2026-12-12 |
 | `sorted(by:)` で並べ替えた配列を返すプロパティ | 2026-12-12 | 2026-12-12 |
 | `UITabBarController` と `tabBarItem` | 2026-12-12 | 2026-12-12 |
+| `firstIndex(where:)` と `id` で、絞り込んだ一覧の行から元の配列の位置を探す | 2026-12-15 | 2026-12-15 |
+| 計算プロパティで、表示する配列を絞り込んで返す | 2026-12-15 | 2026-12-15 |
 | `sheetPresentationController` の `detents` でハーフモーダルを出す | 2026-12-17 | 2026-12-22 |
 | `UIListContentConfiguration` の `secondaryText` で行の2行目を出す | 2026-12-17 | 2026-12-22 |
 | オプショナルの配列を `compactMap` で取り出し、`joined(separator:)` でつなぐ | 2026-12-17 | 2026-12-22 |
