@@ -31,6 +31,14 @@
                     <rect key="frame" x="15" y="183" width="363" height="601"/>
                     <color key="backgroundColor" white="1" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 </tableView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jKe-Q5-Pv6">
+                    <rect key="frame" x="317" y="133" width="56" height="35"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="56" id="duQ-TH-Jhn"/>
+                    </constraints>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="filled" title="完了"/>
+                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -39,9 +47,11 @@
                 <constraint firstItem="ecf-wp-nF4" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="15" id="2u5-XE-WTH"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Fgb-ph-hA7" secondAttribute="bottom" id="34I-fM-Mej"/>
                 <constraint firstItem="Fgb-ph-hA7" firstAttribute="top" secondItem="ecf-wp-nF4" secondAttribute="bottom" constant="15" id="9wy-OH-SmP"/>
+                <constraint firstItem="jKe-Q5-Pv6" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="15" id="Dg1-to-TzK"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Fgb-ph-hA7" secondAttribute="trailing" constant="15" id="Hri-Oh-9I8"/>
                 <constraint firstItem="Fgb-ph-hA7" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="15" id="JRx-IX-X4r"/>
                 <constraint firstItem="ecf-wp-nF4" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="15" id="c9o-4l-IwL"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="jKe-Q5-Pv6" secondAttribute="trailing" constant="20" id="cnd-oc-357"/>
             </constraints>
             <point key="canvasLocation" x="141" y="154"/>
         </view>

@@ -16,7 +16,7 @@ final class OutfitRegisterViewController: UIViewController {
     @IBOutlet private weak var selectedOuterLabel: UILabel!
     @IBOutlet private weak var selectedOtherLabel: UILabel!
     
-    private var selectedTops: ClothingItem? = nil
+    private var selectedTops: [ClothingItem]? = nil
     private var selectedPants: ClothingItem? = nil
     private var selectedOuter: ClothingItem? = nil
     private var selectedOther: ClothingItem? = nil
@@ -28,7 +28,7 @@ final class OutfitRegisterViewController: UIViewController {
         }
         outfitSelectViewController.onSelected = { [weak self] selectedItem in
             self?.selectedTops = selectedItem
-            self?.selectedTopsLabel.text = (self?.selectedTops?.name ?? "選択されていません")
+            self?.selectedTopsLabel.text = selectedItem.compactMap{$0.name}.joined(separator: "・")
         }
         present(outfitSelectViewController, animated: true)
     }
