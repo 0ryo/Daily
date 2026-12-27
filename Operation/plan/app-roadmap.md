@@ -83,7 +83,7 @@
 |---|---|---|---|
 | 完了（2026-12-11） | `feature/item-persistence` | 服を JSON ファイルに保存し、起動時に復元する。失敗したときはアラートを出す | Codable、FileManager、`do`/`catch` |
 | 完了（2026-12-14） | `feature/outfit-model` | `Outfit` を作り、コーデの一覧画面（日付の新しい順）を作る。写真なし | Date、DateFormatter、`sorted` |
-| 未着手 | `feature/outfit-record` | コーデの記録画面で、着た服を一覧から複数選んで保存する | UITableView の複数選択、`Set` |
+| 進行中（2026-12-22：カテゴリごとに1着を選んで登録するまで。複数選択は次以降） | `feature/outfit-record` | コーデの記録画面で、着た服を一覧から複数選んで保存する | UITableView の複数選択、`Set` |
 | 未着手 | `feature/photo-picker` | 記録画面で写真を選び、プレビューする | PHPickerViewController、デリゲート |
 | 未着手 | `feature/photo-storage` | 選んだ写真を JPEG で保存し、コーデの一覧に縮小して表示する。コーデも JSON で保存する | `Data`、`jpegData`、ファイル名の管理 |
 | 未着手 | `feature/wear-count` | 服の詳細で、洗濯リセット後の回数と累計の回数を表示する | `filter`、`count`、`Date` の比較 |
