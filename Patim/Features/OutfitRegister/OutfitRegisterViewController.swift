@@ -17,9 +17,9 @@ final class OutfitRegisterViewController: UIViewController {
     @IBOutlet private weak var selectedOtherLabel: UILabel!
     
     private var selectedTops: [ClothingItem]? = nil
-    private var selectedPants: ClothingItem? = nil
-    private var selectedOuter: ClothingItem? = nil
-    private var selectedOther: ClothingItem? = nil
+    private var selectedPants: [ClothingItem]? = nil
+    private var selectedOuter: [ClothingItem]? = nil
+    private var selectedOther: [ClothingItem]? = nil
     
     @IBAction private func topsSelectButtonDidTap(_ sender: UIButton) {
         let outfitSelectViewController = OutfitSelectViewController(category: .tops, clothingStore: clothingStore, outfitStore: outfitStore)
@@ -40,7 +40,7 @@ final class OutfitRegisterViewController: UIViewController {
         }
         outfitSelectViewController.onSelected = { [weak self] selectedItem in
             self?.selectedPants = selectedItem
-            self?.selectedPantsLabel.text = (self?.selectedPants?.name ?? "選択されていません")
+            self?.selectedPantsLabel.text = selectedItem.compactMap{$0.name}.joined(separator: "・")
         }
         present(outfitSelectViewController, animated: true)
     }
@@ -52,7 +52,7 @@ final class OutfitRegisterViewController: UIViewController {
         }
         outfitSelectViewController.onSelected = { [weak self] selectedItem in
             self?.selectedOuter = selectedItem
-            self?.selectedOuterLabel.text = (self?.selectedOuter?.name ?? "選択されていません")
+            self?.selectedOuterLabel.text = selectedItem.compactMap{$0.name}.joined(separator: "・")
         }
         present(outfitSelectViewController, animated: true)
     }
@@ -64,7 +64,7 @@ final class OutfitRegisterViewController: UIViewController {
         }
         outfitSelectViewController.onSelected = { [weak self] selectedItem in
             self?.selectedOther = selectedItem
-            self?.selectedOtherLabel.text = (self?.selectedOther?.name ?? "選択されていません")
+            self?.selectedOtherLabel.text = selectedItem.compactMap{$0.name}.joined(separator: "・")
         }
         present(outfitSelectViewController, animated: true)
     }
