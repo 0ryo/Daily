@@ -65,7 +65,9 @@ extension OutfitListViewController: UITableViewDataSource {
         config.text = formatDate(outfit.date)
         
         let outfits = [outfit.tops, outfit.pants, outfit.outer, outfit.other]
-            .compactMap{ $0?.name }
+            .compactMap{ $0 }
+            .flatMap{ $0 }
+            .compactMap{ $0.name }
             .joined(separator: "・")
         
         config.secondaryText = "\(outfits)"
